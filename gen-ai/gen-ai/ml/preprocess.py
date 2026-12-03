@@ -67,6 +67,7 @@ _STOP = {
     "oleh", "para", "bagi", "kepada", "sebuah", "suatu", "tersebut", "saya", "kami",
     "kita", "anda", "mereka", "dia", "ia", "mas", "mbak", "kak", "kakak", "bang", "sama",
     "lagi", "masih", "sudah", "telah", "sedang", "ada", "se", "buat", "karena", "jadi",
+    "banget", "sekali",
 }
 # Nama usaha & nama produk utama dibuang: seluruh ulasan MasBay berlabel positif, sehingga token
 # "bay"/"masbay"/"soto" akan dipelajari sebagai "penanda positif" (korelasi palsu) dan menyesatkan

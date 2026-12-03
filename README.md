@@ -112,13 +112,13 @@ Detail lengkap di [`gen-ai/gen-ai/README_GENAI.md`](gen-ai/gen-ai/README_GENAI.m
 | Model | Accuracy | F1 Macro | Recall Negatif | Precision Negatif |
 |---|---:|---:|---:|---:|
 | Baseline (kelas mayoritas) | 0.8947 | 0.4722 | 0.0000 | 0.0000 |
-| SVM default | 0.9345 | 0.7859 | 0.4815 | 0.8228 |
-| **SVM tuned (`C=0.5`, `class_weight=balanced`) — Terpilih** | **0.9360** | **0.8280** | **0.6815** | **0.7023** |
-| Random Forest default | 0.9142 | 0.6334 | 0.1852 | 1.0000 |
-| Random Forest tuned | 0.9345 | 0.7912 | 0.5037 | 0.8000 |
-| SVM tuned + augmentasi | 0.9321 | 0.8051 | 0.5926 | 0.7143 |
+| SVM default | 0.9306 | 0.7702 | 0.4519 | 0.8026 |
+| **SVM tuned (`C=0.5`, `class_weight=balanced`) — Terpilih** | **0.9329** | **0.8184** | **0.6593** | **0.6899** |
+| Random Forest default | 0.9158 | 0.6442 | 0.2000 | 1.0000 |
+| Random Forest tuned | 0.9360 | 0.7994 | 0.5259 | 0.7978 |
+| SVM tuned + augmentasi | 0.9321 | 0.8065 | 0.6000 | 0.7105 |
 
-**Alasan pemilihan:** **LinearSVC tuned** unggul jelas pada F1 macro (0,8280 vs 0,7912), cross-validation 5-fold (0,810 ± 0,025 vs 0,765 ± 0,015), dan recall kelas negatif (0,6815 vs 0,5037 — penting agar keluhan pelanggan tidak terlewat owner). Augmentasi acak menurunkan performa sehingga tidak dipakai pada model final.
+**Alasan pemilihan:** **LinearSVC tuned** unggul pada F1 macro (0,8184 vs 0,7994), cross-validation 5-fold (0,808 ± 0,025 vs 0,766 ± 0,014), dan recall kelas negatif jauh lebih tinggi (0,6593 vs 0,5259 — penting agar keluhan pelanggan tidak terlewat owner). Augmentasi acak menurunkan performa sehingga tidak dipakai pada model final.
 
 ### Temuan Utama Data Science (Data Dummy 1 Sep – 31 Okt 2026)
 Detail lengkap di [`data-science/notebooks/analisis_penjualan_soto_masbay.ipynb`](data-science/notebooks/analisis_penjualan_soto_masbay.ipynb) dan [`data-science/docs/TEMUAN_DAN_REKOMENDASI.md`](data-science/docs/TEMUAN_DAN_REKOMENDASI.md).

@@ -8,7 +8,7 @@ def test_negation_is_kept():
 
 def test_slang_and_repeats():
     assert preprocess("Endwullllll!!") == "enak"
-    assert preprocess("murahh bgt") == "murah banget"
+    assert preprocess("murahh bgt") == "murah"
     assert preprocess("gk enak") == "tidak enak"
 
 
