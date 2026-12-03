@@ -141,6 +141,30 @@ describe('Soto MasBay Back-End REST API', () => {
       .set('Authorization', `Bearer ${staffToken}`)
     assert.equal(me.status, 200)
     assert.equal(me.body.data.role, 'owner')
+
+    // RBAC: kasir boleh akses antrean, tapi ditolak (403) di rekap & AI
+    const kasirLogin = await request(app)
+      .post('/api/v1/auth/login')
+      .send({ username: 'kasir', password: 'kasir-password' })
+    assert.equal(kasirLogin.status, 200)
+    const kasirToken = kasirLogin.body.data.token
+
+    const kasirOrders = await request(app)
+      .get('/api/v1/orders')
+      .set('Authorization', `Bearer ${kasirToken}`)
+    assert.equal(kasirOrders.status, 200)
+
+    const kasirReport = await request(app)
+      .get('/api/v1/reports/summary')
+      .set('Authorization', `Bearer ${kasirToken}`)
+    assert.equal(kasirReport.status, 403)
+    assert.equal(kasirReport.body.error, 'FORBIDDEN')
+
+    const kasirAi = await request(app)
+      .get('/api/v1/ai/sentiment/reviews')
+      .set('Authorization', `Bearer ${kasirToken}`)
+    assert.equal(kasirAi.status, 403)
+    assert.equal(kasirAi.body.error, 'FORBIDDEN')
   })
 
   it('POST /api/v1/orders menolak input tidak valid dengan 400 VALIDATION_ERROR', async () => {

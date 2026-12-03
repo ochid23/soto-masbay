@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import Joi from 'joi'
 import { validateQuery } from '../middleware/validate.js'
+import { requireRole } from '../middleware/auth.js'
 import { AppError } from '../utils/errors.js'
 import { PAYMENT_METHOD_DB_TO_API } from '../utils/status.js'
 import { todayWib } from '../utils/time.js'
@@ -29,8 +30,8 @@ function csvEscape(val) {
 export function createReportsRouter(db, requireAuth) {
   const router = Router()
 
-  // GET /api/v1/reports/summary
-  router.get('/summary', requireAuth, validateQuery(reportQuerySchema), async (req, res, next) => {
+  // GET /api/v1/reports/summary (khusus owner)
+  router.get('/summary', requireAuth, requireRole('owner'), validateQuery(reportQuerySchema), async (req, res, next) => {
     try {
       const today = todayWib()
       const startDate = req.validatedQuery.startDate || today
@@ -131,8 +132,8 @@ export function createReportsRouter(db, requireAuth) {
     }
   })
 
-  // GET /api/v1/reports/transactions.csv (format sama dengan data-science/data/transactions_flat.csv)
-  router.get('/transactions.csv', requireAuth, validateQuery(reportQuerySchema), async (req, res, next) => {
+  // GET /api/v1/reports/transactions.csv (khusus owner, format sama dengan data-science/data/transactions_flat.csv)
+  router.get('/transactions.csv', requireAuth, requireRole('owner'), validateQuery(reportQuerySchema), async (req, res, next) => {
     try {
       const { startDate, endDate, source } = req.validatedQuery
       if (startDate && endDate && startDate > endDate) {

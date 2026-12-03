@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
 import { Toaster } from 'sonner'
-import { AuthProvider } from './context/AuthContext'
+import { AuthProvider, useAuth } from './context/AuthContext'
 import { CartProvider, useCart } from './context/CartContext'
 
 import SelamatDatang from './pages/customer/SelamatDatang'
@@ -15,6 +15,7 @@ import AdminLogin from './pages/admin/AdminLogin'
 import AdminLayout from './components/admin/AdminLayout'
 import AntreanAdmin from './pages/admin/AntreanAdmin'
 import KelolaMenu from './pages/admin/KelolaMenu'
+import QrMeja from './pages/admin/QrMeja'
 import RekapPenjualan from './pages/admin/RekapPenjualan'
 import SentimenUlasan from './pages/admin/SentimenUlasan'
 import AsistenBisnis from './pages/admin/AsistenBisnis'
@@ -32,6 +33,14 @@ function HalamanAwal() {
     return <SelamatDatang />
   }
   return <DaftarMenu />
+}
+
+function RequireOwner({ children }) {
+  const { user } = useAuth()
+  if (user?.role !== 'owner') {
+    return <Navigate to="/admin" replace />
+  }
+  return children
 }
 
 function App() {
@@ -57,11 +66,40 @@ function App() {
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AntreanAdmin />} />
               <Route path="menu" element={<KelolaMenu />} />
-              <Route path="rekap" element={<RekapPenjualan />} />
-              <Route path="sentimen" element={<SentimenUlasan />} />
-              <Route path="asisten" element={<AsistenBisnis />} />
-              <Route path="dasbor" element={<DasborAnalitik />} />
+              <Route path="meja" element={<QrMeja />} />
               <Route path="bantuan" element={<BantuanAdmin />} />
+              <Route
+                path="rekap"
+                element={
+                  <RequireOwner>
+                    <RekapPenjualan />
+                  </RequireOwner>
+                }
+              />
+              <Route
+                path="sentimen"
+                element={
+                  <RequireOwner>
+                    <SentimenUlasan />
+                  </RequireOwner>
+                }
+              />
+              <Route
+                path="asisten"
+                element={
+                  <RequireOwner>
+                    <AsistenBisnis />
+                  </RequireOwner>
+                }
+              />
+              <Route
+                path="dasbor"
+                element={
+                  <RequireOwner>
+                    <DasborAnalitik />
+                  </RequireOwner>
+                }
+              />
             </Route>
 
             {/* Fallback */}

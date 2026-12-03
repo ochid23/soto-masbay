@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import Joi from 'joi'
 import { validateBody, validateQuery } from '../middleware/validate.js'
+import { requireRole } from '../middleware/auth.js'
 import { dbTimeToIsoWib } from '../utils/time.js'
 
 const predictSchema = Joi.object({
@@ -35,8 +36,9 @@ const historyQuerySchema = Joi.object({
 
 export function createAiRouter(db, aiClient, requireAuth) {
   const router = Router()
+  const onlyOwner = requireRole('owner')
 
-  router.get('/sentiment/reviews', requireAuth, async (req, res, next) => {
+  router.get('/sentiment/reviews', requireAuth, onlyOwner, async (req, res, next) => {
     try {
       const result = await aiClient.getSentimentReviews(req.user.username)
       return res.json(result)
@@ -45,7 +47,7 @@ export function createAiRouter(db, aiClient, requireAuth) {
     }
   })
 
-  router.post('/sentiment/predict', requireAuth, validateBody(predictSchema), async (req, res, next) => {
+  router.post('/sentiment/predict', requireAuth, onlyOwner, validateBody(predictSchema), async (req, res, next) => {
     try {
       const result = await aiClient.predictSentiment(req.body.text, req.user.username)
       return res.json(result)
@@ -54,7 +56,7 @@ export function createAiRouter(db, aiClient, requireAuth) {
     }
   })
 
-  router.post('/chatbot', requireAuth, validateBody(chatbotSchema), async (req, res, next) => {
+  router.post('/chatbot', requireAuth, onlyOwner, validateBody(chatbotSchema), async (req, res, next) => {
     try {
       const result = await aiClient.askChatbot(req.body, req.user.username)
       return res.json(result)
@@ -63,7 +65,7 @@ export function createAiRouter(db, aiClient, requireAuth) {
     }
   })
 
-  router.get('/history', requireAuth, validateQuery(historyQuerySchema), async (req, res, next) => {
+  router.get('/history', requireAuth, onlyOwner, validateQuery(historyQuerySchema), async (req, res, next) => {
     try {
       const { type, limit } = req.validatedQuery
       let q = db('ai_logs').orderBy('id', 'desc').limit(limit)

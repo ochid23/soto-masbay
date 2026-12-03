@@ -17,3 +17,14 @@ export function createRequireAuth(config) {
     }
   }
 }
+
+export function requireRole(...roles) {
+  return (req, _res, next) => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return next(
+        new AppError(403, 'FORBIDDEN', 'Fitur ini hanya dapat diakses oleh akun Owner.'),
+      )
+    }
+    return next()
+  }
+}
