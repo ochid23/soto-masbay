@@ -1,7 +1,42 @@
-# Render Blueprint (Free Tier) — Soto MasBay (Tim A26-CS210)
-# Semua kredensial sensitif diset sync: false agar diisi aman melalui Render Dashboard.
+# Render Blueprint (Free Tier) — Deploy 4 Layanan Soto MasBay Sekaligus (1 Klik)
+# Layanan: Front-End (Static) + Back-End (Node/Express) + Gen AI (Docker/FastAPI) + Dasbor (Streamlit)
+# Semua rahasia diset sync: false / generateValue: true agar tidak ada kredensial di repositori.
+
+envVarGroups:
+  - name: soto-masbay-shared
+    envVars:
+      # Isi sekali dengan PostgreSQL Session Pooler URI dari Supabase (atau Neon)
+      - key: DATABASE_URL
+        sync: false
+      # Dibuat otomatis oleh Render dan dipakai bersama oleh Back-End, Gen AI, dan Dasbor
+      - key: INTERNAL_API_KEY
+        generateValue: true
 
 services:
+  # 1. Front-End React + Vite (Render Static Site — gratis & tidak sleep)
+  - type: web
+    name: soto-masbay-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: soto-masbay-backend
+          property: host
+      - key: VITE_DASHBOARD_URL
+        fromService:
+          type: web
+          name: soto-masbay-dashboard
+          property: host
+
+  # 2. Back-End REST API (Express.js)
   - type: web
     name: soto-masbay-backend
     runtime: node
@@ -11,12 +46,14 @@ services:
     startCommand: npm start
     healthCheckPath: /health
     envVars:
+      - fromGroup: soto-masbay-shared
       - key: NODE_ENV
         value: production
-      - key: DATABASE_URL
-        sync: false
       - key: CORS_ORIGINS
-        sync: false
+        fromService:
+          type: web
+          name: soto-masbay-frontend
+          property: host
       - key: JWT_SECRET
         generateValue: true
       - key: OWNER_USERNAME
@@ -32,12 +69,14 @@ services:
       - key: MIDTRANS_IS_PRODUCTION
         value: "false"
       - key: AI_SERVICE_URL
-        sync: false
-      - key: AI_SERVICE_KEY
-        sync: false
+        fromService:
+          type: web
+          name: soto-masbay-ai
+          property: host
       - key: AI_TIMEOUT_MS
         value: "30000"
 
+  # 3. Layanan Gen AI (FastAPI — Sentimen + Chatbot Tool Calling)
   - type: web
     name: soto-masbay-ai
     runtime: docker
@@ -46,8 +85,7 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
-      - key: DATABASE_URL
-        sync: false
+      - fromGroup: soto-masbay-shared
       - key: LLM_PROVIDER
         value: openrouter
       - key: LLM_API_KEY
@@ -56,9 +94,24 @@ services:
         value: google/gemini-2.5-flash
       - key: LLM_TIMEOUT
         value: "30"
-      - key: INTERNAL_API_KEY
-        sync: false
       - key: CORS_ORIGINS
-        sync: false
+        value: "*"
       - key: CHATBOT_REFERENCE_DATE
         value: "2026-10-31"
+
+  # 4. Dasbor Analitik Data Science (Streamlit)
+  - type: web
+    name: soto-masbay-dashboard
+    runtime: python
+    plan: free
+    rootDir: data-science
+    buildCommand: pip install --no-cache-dir -r streamlit_app/requirements.txt
+    startCommand: streamlit run streamlit_app/app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --server.enableCORS false --server.enableXsrfProtection false
+    healthCheckPath: /_stcore/health
+    envVars:
+      - fromGroup: soto-masbay-shared
+      - key: AI_SERVICE_URL
+        fromService:
+          type: web
+          name: soto-masbay-ai
+          property: host

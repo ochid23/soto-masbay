@@ -5,10 +5,22 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const BACKEND_ROOT = path.resolve(__dirname, '..')
 
+function ensureHttpUrl(raw) {
+  const val = (raw || '').trim().replace(/\/$/, '')
+  if (!val) return ''
+  return /^https?:\/\//i.test(val) ? val : `https://${val}`
+}
+
 export function loadConfig(overrides = {}) {
   const env = { ...process.env, ...overrides }
   const corsRaw = (env.CORS_ORIGINS || 'http://localhost:5173').trim()
-  const corsOrigins = corsRaw === '*' ? '*' : corsRaw.split(',').map((s) => s.trim()).filter(Boolean)
+  const corsOrigins =
+    corsRaw === '*'
+      ? '*'
+      : corsRaw
+          .split(',')
+          .map((s) => ensureHttpUrl(s))
+          .filter(Boolean)
 
   const midtransServerKey = (env.MIDTRANS_SERVER_KEY || '').trim()
 
@@ -35,8 +47,8 @@ export function loadConfig(overrides = {}) {
     midtransServerKey,
     midtransIsProduction: String(env.MIDTRANS_IS_PRODUCTION || 'false').toLowerCase() === 'true',
     paymentMode: midtransServerKey ? 'midtrans' : 'simulasi',
-    aiServiceUrl: (env.AI_SERVICE_URL || '').trim().replace(/\/$/, ''),
-    aiServiceKey: (env.AI_SERVICE_KEY || '').trim(),
+    aiServiceUrl: ensureHttpUrl(env.AI_SERVICE_URL),
+    aiServiceKey: (env.AI_SERVICE_KEY || env.INTERNAL_API_KEY || '').trim(),
     aiTimeoutMs: Number(env.AI_TIMEOUT_MS || 30000),
   }
 }

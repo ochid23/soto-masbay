@@ -11,21 +11,28 @@ import {
 import { Button } from '../../components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../components/ui/Card'
 
+function normalizeUrl(raw) {
+  const val = (raw || '').trim()
+  if (!val) return ''
+  return /^https?:\/\//i.test(val) ? val : `https://${val}`
+}
+
 function buildEmbedUrl(rawUrl) {
-  if (!rawUrl) return ''
+  const clean = normalizeUrl(rawUrl)
+  if (!clean) return ''
   try {
-    const u = new URL(rawUrl)
+    const u = new URL(clean)
     if (!u.searchParams.has('embed')) {
       u.searchParams.set('embed', 'true')
     }
     return u.toString()
   } catch {
-    return rawUrl.includes('?') ? `${rawUrl}&embed=true` : `${rawUrl}?embed=true`
+    return clean.includes('?') ? `${clean}&embed=true` : `${clean}?embed=true`
   }
 }
 
 function DasborAnalitik() {
-  const rawUrl = (import.meta.env.VITE_DASHBOARD_URL || '').trim()
+  const rawUrl = normalizeUrl(import.meta.env.VITE_DASHBOARD_URL)
   const embedUrl = useMemo(() => buildEmbedUrl(rawUrl), [rawUrl])
   const [iframeLoaded, setIframeLoaded] = useState(false)
 

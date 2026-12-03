@@ -2,7 +2,22 @@
 
 Seluruh layanan dapat di-deploy menggunakan layanan **gratis / free tier** sesuai checklist Capstone Playbook.
 
-## Urutan Deployment yang Disarankan
+## Opsi Tercepat: Deploy Semua 4 Layanan Sekaligus di Render (1 Klik Blueprint)
+
+`render.yaml` di root repositori sudah dikonfigurasi untuk men-deploy **Front-End + Back-End + Gen AI + Dasbor Streamlit sekaligus** dan menyambungkan URL antar-layanan serta `INTERNAL_API_KEY` secara otomatis:
+
+1. Buka [dashboard.render.com](https://dashboard.render.com) -> **New -> Blueprint** -> pilih repo GitHub tim.
+2. Render akan menampilkan 4 layanan (`soto-masbay-frontend`, `soto-masbay-backend`, `soto-masbay-ai`, `soto-masbay-dashboard`) + 1 env group (`soto-masbay-shared`).
+3. Isi variabel yang diminta:
+   - `DATABASE_URL` (cukup 1x di `soto-masbay-shared`, ambil URI **Session Pooler** dari Supabase/Neon)
+   - `OWNER_PASSWORD` & `KASIR_PASSWORD` (untuk login `/admin/login`)
+   - `LLM_API_KEY` (API key OpenRouter/Gemini untuk chatbot)
+   - `MIDTRANS_SERVER_KEY` (opsional — biarkan kosong untuk mode simulasi QRIS otomatis)
+4. Klik **Apply**. Setelah semua selesai build, buka URL `soto-masbay-frontend`.
+
+---
+
+## Opsi Terpisah (Jika Ingin Front-End di Vercel/Netlify & Dasbor di Streamlit Cloud)
 
 ### 1. Database PostgreSQL — Supabase atau Neon (Free Tier)
 - **Jika memakai Supabase:**

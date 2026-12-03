@@ -375,6 +375,8 @@ def fetch_sentiment_summary(
     ulasan asli Google Maps (masbay_reviews_labeled.csv) bila tersedia.
     """
     base_url = (ai_service_url or "").strip().rstrip("/")
+    if base_url and not base_url.lower().startswith(("http://", "https://")):
+        base_url = f"https://{base_url}"
     api_error: str | None = None
 
     if base_url:

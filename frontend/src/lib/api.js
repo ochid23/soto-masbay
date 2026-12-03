@@ -3,8 +3,14 @@ import axios from 'axios'
 const TOKEN_KEY = 'sotomasbay_token'
 const USER_KEY = 'sotomasbay_user'
 
+function normalizeBaseUrl(raw, fallback) {
+  const val = (raw || fallback).trim().replace(/\/$/, '')
+  if (/^https?:\/\//i.test(val)) return val
+  return `https://${val}`
+}
+
 export const API_BASE_URL =
-  (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '') + '/api/v1'
+  normalizeBaseUrl(import.meta.env.VITE_API_URL, 'http://localhost:3000') + '/api/v1'
 
 export const CHATBOT_TIMEOUT = 60000
 
