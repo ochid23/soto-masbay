@@ -46,8 +46,11 @@ SLANG = {
     "recomended": "rekomendasi", "recommended": "rekomendasi", "recommend": "rekomendasi",
     "rekomen": "rekomendasi", "rekomendasinya": "rekomendasi", "reco": "rekomendasi",
     "worth": "layak", "murmer": "murah", "murce": "murah", "terjangkau": "murah",
-    "zonk": "kecewa", "nyesel": "kecewa", "menyesal": "kecewa",
+    "zonk": "kecewa", "nyesel": "kecewa", "menyesal": "kecewa", "mengecewakan": "kecewa",
     "lemot": "lama", "lelet": "lama", "lambat": "lama", "kzl": "kesal",
+    "jelek": "buruk", "jlk": "buruk", "payah": "buruk", "parah": "buruk",
+    "ancur": "buruk", "hancur": "buruk", "jutek": "kasar", "judes": "kasar",
+    "jorok": "kotor", "basi": "busuk", "hambar": "tidak enak",
     "mhl": "mahal", "mahaal": "mahal",
     "pelayananny": "pelayanan", "pelayanannya": "pelayanan", "yummy": "enak",
     "delicious": "enak", "good": "bagus", "nice": "bagus", "bad": "buruk",
@@ -65,9 +68,10 @@ _STOP = {
     "kita", "anda", "mereka", "dia", "ia", "mas", "mbak", "kak", "kakak", "bang", "sama",
     "lagi", "masih", "sudah", "telah", "sedang", "ada", "se", "buat", "karena", "jadi",
 }
-# Nama usaha dibuang: seluruh ulasan MasBay berlabel positif, sehingga token "bay"/"masbay" akan
-# dipelajari sebagai "penanda positif" (korelasi palsu) dan menyesatkan ulasan negatif tentang MasBay.
-_BRAND = {"bay", "masbay", "masbray", "bray"}
+# Nama usaha & nama produk utama dibuang: seluruh ulasan MasBay berlabel positif, sehingga token
+# "bay"/"masbay"/"soto" akan dipelajari sebagai "penanda positif" (korelasi palsu) dan menyesatkan
+# ulasan negatif pendek seperti "soto jelek".
+_BRAND = {"bay", "masbay", "masbray", "bray", "soto"}
 STOPWORDS = (_STOP | _BRAND) - NEGATION
 
 # Token yang dibuang karena merupakan placeholder tanda baca hasil scraping

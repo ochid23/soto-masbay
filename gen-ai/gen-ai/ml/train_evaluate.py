@@ -170,7 +170,7 @@ def main() -> None:
     cv = StratifiedKFold(5, shuffle=True, random_state=SEED)
     svm_grid = {
         "tfidf__ngram_range": [(1, 1), (1, 2)],
-        "clf__C": [0.1, 0.3, 1, 3],
+        "clf__C": [0.1, 0.3, 0.5, 1, 3],
         "clf__class_weight": [None, "balanced"],
     }
     gs_svm = GridSearchCV(make_pipeline(LinearSVC(random_state=SEED)), svm_grid, scoring="f1_macro", cv=cv, n_jobs=-1)

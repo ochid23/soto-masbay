@@ -44,61 +44,61 @@
       "keluarga": "svm",
       "catatan": "",
       "accuracy": 0.9345,
-      "f1_macro": 0.7877,
-      "precision_negatif": 0.8148,
-      "recall_negatif": 0.4889,
-      "f1_negatif": 0.6111,
-      "precision_positif": 0.9425,
-      "recall_positif": 0.9869,
-      "f1_positif": 0.9642,
+      "f1_macro": 0.7859,
+      "precision_negatif": 0.8228,
+      "recall_negatif": 0.4815,
+      "f1_negatif": 0.6075,
+      "precision_positif": 0.9418,
+      "recall_positif": 0.9878,
+      "f1_positif": 0.9643,
       "confusion_matrix": [
         [
-          66,
-          69
+          65,
+          70
         ],
         [
-          15,
-          1132
+          14,
+          1133
         ]
       ]
     },
     "SVM class_weight=balanced": {
       "keluarga": "svm",
       "catatan": "penanganan ketidakseimbangan kelas",
-      "accuracy": 0.9345,
-      "f1_macro": 0.8152,
-      "precision_negatif": 0.7179,
-      "recall_negatif": 0.6222,
-      "f1_negatif": 0.6667,
-      "precision_positif": 0.9562,
-      "recall_positif": 0.9712,
-      "f1_positif": 0.9637,
+      "accuracy": 0.9376,
+      "f1_macro": 0.824,
+      "precision_negatif": 0.735,
+      "recall_negatif": 0.637,
+      "f1_negatif": 0.6825,
+      "precision_positif": 0.9579,
+      "recall_positif": 0.973,
+      "f1_positif": 0.9654,
       "confusion_matrix": [
         [
-          84,
-          51
+          86,
+          49
         ],
         [
-          33,
-          1114
+          31,
+          1116
         ]
       ]
     },
     "Random Forest default": {
       "keluarga": "rf",
       "catatan": "",
-      "accuracy": 0.9134,
-      "f1_macro": 0.6279,
+      "accuracy": 0.9142,
+      "f1_macro": 0.6334,
       "precision_negatif": 1.0,
-      "recall_negatif": 0.1778,
-      "f1_negatif": 0.3019,
-      "precision_positif": 0.9118,
+      "recall_negatif": 0.1852,
+      "f1_negatif": 0.3125,
+      "precision_positif": 0.9125,
       "recall_positif": 1.0,
-      "f1_positif": 0.9538,
+      "f1_positif": 0.9542,
       "confusion_matrix": [
         [
-          24,
-          111
+          25,
+          110
         ],
         [
           0,
@@ -109,18 +109,18 @@
     "Random Forest class_weight=balanced": {
       "keluarga": "rf",
       "catatan": "penanganan ketidakseimbangan kelas",
-      "accuracy": 0.9095,
-      "f1_macro": 0.6041,
-      "precision_negatif": 0.9524,
-      "recall_negatif": 0.1481,
-      "f1_negatif": 0.2564,
-      "precision_positif": 0.9088,
+      "accuracy": 0.9111,
+      "f1_macro": 0.6155,
+      "precision_negatif": 0.9565,
+      "recall_negatif": 0.163,
+      "f1_negatif": 0.2785,
+      "precision_positif": 0.9102,
       "recall_positif": 0.9991,
-      "f1_positif": 0.9518,
+      "f1_positif": 0.9526,
       "confusion_matrix": [
         [
-          20,
-          115
+          22,
+          113
         ],
         [
           1,
@@ -130,89 +130,89 @@
     },
     "SVM tuned": {
       "keluarga": "svm",
-      "catatan": "GridSearchCV: {'clf__C': 1, 'clf__class_weight': 'balanced', 'tfidf__ngram_range': (1, 2)}",
-      "accuracy": 0.9345,
-      "f1_macro": 0.8152,
-      "precision_negatif": 0.7179,
-      "recall_negatif": 0.6222,
-      "f1_negatif": 0.6667,
-      "precision_positif": 0.9562,
-      "recall_positif": 0.9712,
-      "f1_positif": 0.9637,
+      "catatan": "GridSearchCV: {'clf__C': 0.5, 'clf__class_weight': 'balanced', 'tfidf__ngram_range': (1, 2)}",
+      "accuracy": 0.936,
+      "f1_macro": 0.828,
+      "precision_negatif": 0.7023,
+      "recall_negatif": 0.6815,
+      "f1_negatif": 0.6917,
+      "precision_positif": 0.9626,
+      "recall_positif": 0.966,
+      "f1_positif": 0.9643,
       "confusion_matrix": [
         [
-          84,
-          51
+          92,
+          43
         ],
         [
-          33,
-          1114
+          39,
+          1108
         ]
       ]
     },
     "Random Forest tuned": {
       "keluarga": "rf",
-      "catatan": "GridSearchCV: {'clf__class_weight': 'balanced_subsample', 'clf__max_depth': 60, 'clf__min_samples_leaf': 2, 'clf__n_estimators': 300}",
+      "catatan": "GridSearchCV: {'clf__class_weight': 'balanced_subsample', 'clf__max_depth': None, 'clf__min_samples_leaf': 2, 'clf__n_estimators': 300}",
       "accuracy": 0.9345,
-      "f1_macro": 0.7962,
-      "precision_negatif": 0.7802,
-      "recall_negatif": 0.5259,
-      "f1_negatif": 0.6283,
-      "precision_positif": 0.9463,
-      "recall_positif": 0.9826,
-      "f1_positif": 0.9641,
+      "f1_macro": 0.7912,
+      "precision_negatif": 0.8,
+      "recall_negatif": 0.5037,
+      "f1_negatif": 0.6182,
+      "precision_positif": 0.944,
+      "recall_positif": 0.9852,
+      "f1_positif": 0.9642,
       "confusion_matrix": [
         [
-          71,
-          64
+          68,
+          67
         ],
         [
-          20,
-          1127
+          17,
+          1130
         ]
       ]
     },
     "SVM tuned + augmentasi": {
       "keluarga": "svm",
       "catatan": "+1080 sampel negatif sintetik (hanya data latih)",
-      "accuracy": 0.9337,
-      "f1_macro": 0.8024,
-      "precision_negatif": 0.7451,
-      "recall_negatif": 0.563,
-      "f1_negatif": 0.6414,
-      "precision_positif": 0.95,
-      "recall_positif": 0.9773,
-      "f1_positif": 0.9635,
+      "accuracy": 0.9321,
+      "f1_macro": 0.8051,
+      "precision_negatif": 0.7143,
+      "recall_negatif": 0.5926,
+      "f1_negatif": 0.6478,
+      "precision_positif": 0.953,
+      "recall_positif": 0.9721,
+      "f1_positif": 0.9625,
       "confusion_matrix": [
         [
-          76,
-          59
+          80,
+          55
         ],
         [
-          26,
-          1121
+          32,
+          1115
         ]
       ]
     },
     "Random Forest tuned + augmentasi": {
       "keluarga": "rf",
       "catatan": "augmentasi sama dengan SVM",
-      "accuracy": 0.9251,
-      "f1_macro": 0.7397,
-      "precision_negatif": 0.8,
-      "recall_negatif": 0.3852,
-      "f1_negatif": 0.52,
-      "precision_positif": 0.9318,
-      "recall_positif": 0.9887,
-      "f1_positif": 0.9594,
+      "accuracy": 0.9197,
+      "f1_macro": 0.7,
+      "precision_negatif": 0.82,
+      "recall_negatif": 0.3037,
+      "f1_negatif": 0.4432,
+      "precision_positif": 0.9237,
+      "recall_positif": 0.9922,
+      "f1_positif": 0.9567,
       "confusion_matrix": [
         [
-          52,
-          83
+          41,
+          94
         ],
         [
-          13,
-          1134
+          9,
+          1138
         ]
       ]
     }
@@ -220,51 +220,53 @@
   "tuning": {
     "svm": {
       "best_params": {
-        "clf__C": "1",
+        "clf__C": "0.5",
         "clf__class_weight": "balanced",
         "tfidf__ngram_range": "(1, 2)"
       },
-      "cv_f1_macro": 0.8056
+      "cv_f1_macro": 0.8098
     },
     "rf": {
       "best_params": {
         "clf__class_weight": "balanced_subsample",
-        "clf__max_depth": "60",
+        "clf__max_depth": "None",
         "clf__min_samples_leaf": "2",
         "clf__n_estimators": "300"
       },
-      "cv_f1_macro": 0.7654
+      "cv_f1_macro": 0.7648
     }
   },
   "cross_validation_train_5fold_f1_macro": {
     "SVM tuned": {
-      "mean": 0.8056,
-      "std": 0.0251
+      "mean": 0.8098,
+      "std": 0.0252
     },
     "Random Forest tuned": {
-      "mean": 0.7654,
-      "std": 0.0151
+      "mean": 0.7648,
+      "std": 0.0145
     }
   },
   "model_terpilih": "SVM tuned",
-  "alasan_pemilihan": "selisih F1 macro < 0.02; dipilih recall kelas negatif lebih tinggi (lalu model lebih sederhana)",
+  "alasan_pemilihan": "F1 macro tertinggi pada data uji",
   "domain_masbay": {
     "model": "SVM tuned",
     "masbay_di_data_uji": {
       "n": 7,
-      "recall_positif": 1.0
+      "recall_positif": 0.8571
     },
     "tanpa_data_masbay_diuji_pada_31_ulasan": {
       "n": 31,
-      "recall_positif": 1.0,
-      "salah_diprediksi_negatif": []
+      "recall_positif": 0.9677,
+      "salah_diprediksi_negatif": [
+        10
+      ]
     },
     "catatan": "Seluruh ulasan MasBay berlabel positif, sehingga hanya recall positif yang dapat diukur pada domain ini (presisi/F1 kelas negatif pada MasBay tidak dapat dihitung)."
   },
-  "classification_report_model_terpilih": "              precision    recall  f1-score   support\n\n     negatif     0.7179    0.6222    0.6667       135\n     positif     0.9562    0.9712    0.9637      1147\n\n    accuracy                         0.9345      1282\n   macro avg     0.8371    0.7967    0.8152      1282\nweighted avg     0.9311    0.9345    0.9324      1282\n",
+  "classification_report_model_terpilih": "              precision    recall  f1-score   support\n\n     negatif     0.7023    0.6815    0.6917       135\n     positif     0.9626    0.9660    0.9643      1147\n\n    accuracy                         0.9360      1282\n   macro avg     0.8325    0.8237    0.8280      1282\nweighted avg     0.9352    0.9360    0.9356      1282\n",
   "versi": {
     "sklearn": "1.9.1",
     "pandas": "3.1.2"
   },
-  "durasi_detik": 123.7
+  "durasi_detik": 94.7
 }

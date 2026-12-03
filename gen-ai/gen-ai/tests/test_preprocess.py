@@ -19,7 +19,7 @@ def test_html_url_emoji_and_empty():
 
 
 def test_nya_suffix_is_detached_but_roots_kept():
-    assert preprocess("sotonya enak") == "soto enak"
+    assert preprocess("kuahnya enak") == "kuah enak"
     assert preprocess("enaknya") == "enak"
     assert "punya" in preprocess("mereka punya cabang").split()
     assert "tanya" in preprocess("mau tanya jam buka").split()
@@ -27,7 +27,9 @@ def test_nya_suffix_is_detached_but_roots_kept():
 
 def test_loanword_double_letters_and_brand_token():
     assert "free" in preprocess("free refill koya").split()
-    assert "bay" not in preprocess("soto mas bay enak").split()  # nama usaha bukan sinyal sentimen
+    toks = preprocess("soto mas bay enak").split()
+    assert "bay" not in toks and "soto" not in toks  # nama usaha & produk utama bukan sinyal sentimen
+    assert preprocess("pelayanan jelek") == "pelayanan buruk"
 
 
 def test_ambiguous_emoji_is_dropped_not_negative():
