@@ -312,6 +312,33 @@ describe('Soto MasBay Back-End REST API', () => {
       .patch('/api/v1/menu/9')
       .set('Authorization', `Bearer ${staffToken}`)
       .send({ isAvailable: true })
+
+    // Owner bisa tambah, edit, lalu hapus menu baru
+    const created = await request(app)
+      .post('/api/v1/menu')
+      .set('Authorization', `Bearer ${staffToken}`)
+      .send({
+        name: 'Soto Babat Nasi',
+        category: 'Makanan',
+        description: 'Babat empuk, kuah segar',
+        price: 14000,
+      })
+    assert.equal(created.status, 201)
+    const newId = created.body.data.id
+    assert.equal(created.body.data.name, 'Soto Babat Nasi')
+
+    const edited = await request(app)
+      .patch(`/api/v1/menu/${newId}`)
+      .set('Authorization', `Bearer ${staffToken}`)
+      .send({ price: 15000 })
+    assert.equal(edited.status, 200)
+    assert.equal(edited.body.data.price, 15000)
+
+    const deleted = await request(app)
+      .delete(`/api/v1/menu/${newId}`)
+      .set('Authorization', `Bearer ${staffToken}`)
+    assert.equal(deleted.status, 200)
+    assert.equal(deleted.body.data.deleted, true)
   })
 
   it('Rekap penjualan & ekspor CSV sesuai transaksi yang lunas', async () => {

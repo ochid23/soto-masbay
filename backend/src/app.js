@@ -21,7 +21,7 @@ export function createApp({ db, config, aiClient: customAiClient, midtrans: cust
   app.use(
     cors({
       origin: config.corsOrigins,
-      methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
+      methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
       allowedHeaders: ['Content-Type', 'Authorization'],
     }),
   )
