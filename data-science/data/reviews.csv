@@ -1,0 +1,348 @@
+review_id,review_text,sentiment,data_source
+RV-0001,"Pelayanan cepat, jeruk manis nya juara. pasti balik lagi.",positif,dummy_template
+RV-0002,"Kuahnya terlalu asin, soto ayam nya biasa saja. agak kecewa.",negatif,dummy_template
+RV-0003,"Pesan soto ayam: sotonya hambar, tolong dibenahi.",negatif,dummy_template
+RV-0004,"Pesan teh manis: sotonya hambar, semoga diperbaiki.",negatif,dummy_template
+RV-0005,Daging sapinya empuk. top pokoknya.,positif,dummy_template
+RV-0006,"Cekernya empuk dan bumbunya meresap, teh manis nya juara. langganan deh.",positif,dummy_template
+RV-0007,"Pesan kopi: kuah hangat, cocok buat sarapan, pasti balik lagi.",positif,dummy_template
+RV-0008,"Pesan kopi: sotonya enak banget, pasti balik lagi.",positif,dummy_template
+RV-0009,"Pesan soto ceker: antrenya lama banget, agak kecewa.",negatif,dummy_template
+RV-0010,"Kuah hangat, cocok buat sarapan. tidak mengecewakan.",positif,dummy_template
+RV-0011,"Porsinya pas dan puas, jeruk manis nya juara.",positif,dummy_template
+RV-0012,Rasanya mantap. tidak mengecewakan.,positif,dummy_template
+RV-0013,Porsinya pas dan puas. top pokoknya.,positif,dummy_template
+RV-0014,Antrenya lama banget.,negatif,dummy_template
+RV-0015,"Porsinya pas dan puas, soto ceker nya juara.",positif,dummy_template
+RV-0016,"Pesan soto sapi: kuahnya kurang panas, tolong dibenahi.",negatif,dummy_template
+RV-0017,"Porsinya pas dan puas, soto ceker nya juara. pasti balik lagi.",positif,dummy_template
+RV-0018,"Pelayanan cepat, teh manis nya juara.",positif,dummy_template
+RV-0019,"Nunggu pesanan terlalu lama, soto ceker nya biasa saja. mikir-mikir buat balik lagi.",negatif,dummy_template
+RV-0020,"Porsinya pas dan puas, jeruk manis nya juara. tidak mengecewakan.",positif,dummy_template
+RV-0021,"Sotonya enak banget, soto ayam nya juara. pasti balik lagi.",positif,dummy_template
+RV-0022,"Pesan soto sapi: estimasi waktunya tidak sesuai, tolong dibenahi.",negatif,dummy_template
+RV-0023,Sotonya enak banget. worth it banget.,positif,dummy_template
+RV-0024,Menu favorit sudah habis.,negatif,dummy_template
+RV-0025,"Kuahnya terlalu asin, soto sapi nya biasa saja. kurang puas.",negatif,dummy_template
+RV-0026,"Kuahnya gurih dan segar, teh manis nya juara. tidak mengecewakan.",positif,dummy_template
+RV-0027,Tempatnya penuh dan berisik. mikir-mikir buat balik lagi.,negatif,dummy_template
+RV-0028,"Nunggu pesanan terlalu lama, jeruk manis nya biasa saja. tolong dibenahi.",negatif,dummy_template
+RV-0029,"Kuahnya kurang panas, soto sapi nya biasa saja. kurang puas.",negatif,dummy_template
+RV-0030,"Pesan soto ayam: porsinya kurang banyak, semoga diperbaiki.",negatif,dummy_template
+RV-0031,"Rasanya mantap, teh manis nya juara. recommended!",positif,dummy_template
+RV-0032,"Kuah hangat, cocok buat sarapan, soto ayam nya juara.",positif,dummy_template
+RV-0033,Porsinya pas dan puas. mantap.,positif,dummy_template
+RV-0034,"Kuah hangat, cocok buat sarapan, kopi nya juara. bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0035,Cekernya empuk dan bumbunya meresap. worth it banget.,positif,dummy_template
+RV-0036,"Pelayanan cepat, soto ayam nya juara. recommended!",positif,dummy_template
+RV-0037,Pembayaran QRIS gagal terus.,negatif,dummy_template
+RV-0038,Porsinya pas dan puas. pasti balik lagi.,positif,dummy_template
+RV-0039,"Estimasi waktunya tidak sesuai, soto sapi nya biasa saja. sayang sekali.",negatif,dummy_template
+RV-0040,Datang siang tapi sotonya sudah habis. tolong dibenahi.,negatif,dummy_template
+RV-0041,"Pesanan datang tepat waktu, soto ayam nya juara. tidak mengecewakan.",positif,dummy_template
+RV-0042,"Pesan jeruk manis: pesanan datang tepat waktu, pasti balik lagi.",positif,dummy_template
+RV-0043,"Pesan lewat QR gampang banget, kopi nya juara. top pokoknya.",positif,dummy_template
+RV-0044,"Pesan soto sapi: cekernya empuk dan bumbunya meresap, pasti balik lagi.",positif,dummy_template
+RV-0045,"Pesan teh manis: cekernya empuk dan bumbunya meresap, worth it banget.",positif,dummy_template
+RV-0046,Sotonya enak banget.,positif,dummy_template
+RV-0047,"Pesanan datang tepat waktu, teh manis nya juara. top pokoknya.",positif,dummy_template
+RV-0048,Kuahnya gurih dan segar. top pokoknya.,positif,dummy_template
+RV-0049,"Pesan soto ceker: harganya murah buat mahasiswa, top pokoknya.",positif,dummy_template
+RV-0050,"Pesan soto ceker: suka banget sama sotonya, tidak mengecewakan.",positif,dummy_template
+RV-0051,"Cekernya empuk dan bumbunya meresap, soto ceker nya juara. bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0052,"Porsinya pas dan puas, kopi nya juara. recommended!",positif,dummy_template
+RV-0053,"Cekernya empuk dan bumbunya meresap, jeruk manis nya juara. tidak mengecewakan.",positif,dummy_template
+RV-0054,Pesan lewat QR gampang banget. langganan deh.,positif,dummy_template
+RV-0055,Daging sapinya empuk.,positif,dummy_template
+RV-0056,Cekernya empuk dan bumbunya meresap. top pokoknya.,positif,dummy_template
+RV-0057,Pesanan datang tepat waktu. mantap.,positif,dummy_template
+RV-0058,Estimasi waktunya tidak sesuai.,negatif,dummy_template
+RV-0059,Kuahnya kurang panas.,negatif,dummy_template
+RV-0060,Rasanya mantap. langganan deh.,positif,dummy_template
+RV-0061,"Sotonya hambar, soto ceker nya biasa saja. semoga diperbaiki.",negatif,dummy_template
+RV-0062,"Porsinya pas dan puas, teh manis nya juara. top pokoknya.",positif,dummy_template
+RV-0063,Kuahnya gurih dan segar. recommended!,positif,dummy_template
+RV-0064,"Pesan soto ceker: kuah hangat, cocok buat sarapan, bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0065,"Daging sapinya empuk, soto ayam nya juara. worth it banget.",positif,dummy_template
+RV-0066,"Suka banget sama sotonya, soto ceker nya juara. worth it banget.",positif,dummy_template
+RV-0067,Suka banget sama sotonya. top pokoknya.,positif,dummy_template
+RV-0068,"Pesan soto ceker: pesan lewat qr gampang banget, pasti balik lagi.",positif,dummy_template
+RV-0069,"Cekernya empuk dan bumbunya meresap, kopi nya juara. langganan deh.",positif,dummy_template
+RV-0070,"Pelayanan cepat, soto ceker nya juara. recommended!",positif,dummy_template
+RV-0071,"Pesan soto ceker: pesanan datang tepat waktu,",positif,dummy_template
+RV-0072,"Pembayaran QRIS gagal terus, teh manis nya biasa saja. agak kecewa.",negatif,dummy_template
+RV-0073,"Pesan soto sapi: menu favorit sudah habis, kurang puas.",negatif,dummy_template
+RV-0074,"Pesan soto sapi: daging sapinya empuk, worth it banget.",positif,dummy_template
+RV-0075,"Pesan soto ayam: kuah hangat, cocok buat sarapan, langganan deh.",positif,dummy_template
+RV-0076,Porsinya pas dan puas. worth it banget.,positif,dummy_template
+RV-0077,"Pesan soto ceker: rasanya mantap, top pokoknya.",positif,dummy_template
+RV-0078,Nunggu pesanan terlalu lama. tolong dibenahi.,negatif,dummy_template
+RV-0079,Rasanya mantap. top pokoknya.,positif,dummy_template
+RV-0080,"Pesan kopi: daging sapinya empuk, pasti balik lagi.",positif,dummy_template
+RV-0081,"Pesan soto ceker: harganya murah buat mahasiswa, worth it banget.",positif,dummy_template
+RV-0082,"Cekernya empuk dan bumbunya meresap, jeruk manis nya juara. recommended!",positif,dummy_template
+RV-0083,"Pesan jeruk manis: sotonya enak banget, tidak mengecewakan.",positif,dummy_template
+RV-0084,"Porsinya pas dan puas, kopi nya juara. tidak mengecewakan.",positif,dummy_template
+RV-0085,"Pesan soto ayam: porsinya pas dan puas, worth it banget.",positif,dummy_template
+RV-0086,"Pesan soto ceker: cekernya empuk dan bumbunya meresap, bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0087,Pelayanan cepat. worth it banget.,positif,dummy_template
+RV-0088,Suka banget sama sotonya. recommended!,positif,dummy_template
+RV-0089,"Pesan soto sapi: pesan lewat qr gampang banget, recommended!",positif,dummy_template
+RV-0090,"Pesan jeruk manis: harganya murah buat mahasiswa, pasti balik lagi.",positif,dummy_template
+RV-0091,"Pesan lewat QR gampang banget, teh manis nya juara.",positif,dummy_template
+RV-0092,"Cekernya empuk dan bumbunya meresap, soto sapi nya juara. mantap.",positif,dummy_template
+RV-0093,"Pesan lewat QR gampang banget, soto sapi nya juara. langganan deh.",positif,dummy_template
+RV-0094,"Pelayanan cepat, soto sapi nya juara. worth it banget.",positif,dummy_template
+RV-0095,"Pesan teh manis: daging sapinya empuk, bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0096,"Pesan soto ayam: pesanan datang tepat waktu, worth it banget.",positif,dummy_template
+RV-0097,"Pesan lewat QR gampang banget, soto sapi nya juara. tidak mengecewakan.",positif,dummy_template
+RV-0098,Harganya murah buat mahasiswa. tidak mengecewakan.,positif,dummy_template
+RV-0099,"Pesan lewat QR gampang banget, teh manis nya juara. tidak mengecewakan.",positif,dummy_template
+RV-0100,Sotonya hambar. mikir-mikir buat balik lagi.,negatif,dummy_template
+RV-0101,"Kuah hangat, cocok buat sarapan.",positif,dummy_template
+RV-0102,"Porsinya pas dan puas, teh manis nya juara. bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0103,"Pesan teh manis: pembayaran qris gagal terus, semoga diperbaiki.",negatif,dummy_template
+RV-0104,"Pesan soto ayam: sotonya enak banget,",positif,dummy_template
+RV-0105,"Menu favorit sudah habis, kopi nya biasa saja.",negatif,dummy_template
+RV-0106,"Pesan jeruk manis: harganya murah buat mahasiswa, tidak mengecewakan.",positif,dummy_template
+RV-0107,"Pesan soto sapi: kuahnya gurih dan segar, mantap.",positif,dummy_template
+RV-0108,Harganya murah buat mahasiswa. top pokoknya.,positif,dummy_template
+RV-0109,"Pesan soto ceker: sotonya enak banget, top pokoknya.",positif,dummy_template
+RV-0110,Daging sapinya empuk. recommended!,positif,dummy_template
+RV-0111,"Nunggu pesanan terlalu lama, soto sapi nya biasa saja.",negatif,dummy_template
+RV-0112,"Pesan teh manis: pesan lewat qr gampang banget, top pokoknya.",positif,dummy_template
+RV-0113,Daging sapinya empuk. worth it banget.,positif,dummy_template
+RV-0114,"Pesan jeruk manis: pesanan datang tepat waktu, worth it banget.",positif,dummy_template
+RV-0115,"Harganya murah buat mahasiswa, soto ayam nya juara. pasti balik lagi.",positif,dummy_template
+RV-0116,Nunggu pesanan terlalu lama. agak kecewa.,negatif,dummy_template
+RV-0117,"Porsinya pas dan puas, soto ayam nya juara.",positif,dummy_template
+RV-0118,"Pembayaran QRIS gagal terus, soto sapi nya biasa saja. tolong dibenahi.",negatif,dummy_template
+RV-0119,Rasanya mantap.,positif,dummy_template
+RV-0120,Sotonya hambar. tolong dibenahi.,negatif,dummy_template
+RV-0121,"Harganya murah buat mahasiswa, soto ceker nya juara. bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0122,"Pesan soto ceker: harganya murah buat mahasiswa, langganan deh.",positif,dummy_template
+RV-0123,"Pesan lewat QR gampang banget, jeruk manis nya juara. pasti balik lagi.",positif,dummy_template
+RV-0124,"Kuahnya gurih dan segar, teh manis nya juara. bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0125,"Pesan soto ayam: pelayanan cepat, top pokoknya.",positif,dummy_template
+RV-0126,"Pesan kopi: datang siang tapi sotonya sudah habis,",negatif,dummy_template
+RV-0127,"Pesan soto sapi: datang siang tapi sotonya sudah habis, semoga diperbaiki.",negatif,dummy_template
+RV-0128,"Pesan soto ceker: estimasi waktunya tidak sesuai,",negatif,dummy_template
+RV-0129,"Pesan teh manis: daging sapinya empuk, langganan deh.",positif,dummy_template
+RV-0130,"Pesan kopi: pesan lewat qr gampang banget, tidak mengecewakan.",positif,dummy_template
+RV-0131,Suka banget sama sotonya. tidak mengecewakan.,positif,dummy_template
+RV-0132,"Suka banget sama sotonya, soto sapi nya juara.",positif,dummy_template
+RV-0133,Porsinya kurang banyak. sayang sekali.,negatif,dummy_template
+RV-0134,"Tempatnya penuh dan berisik, kopi nya biasa saja. sayang sekali.",negatif,dummy_template
+RV-0135,"Pesan jeruk manis: suka banget sama sotonya, mantap.",positif,dummy_template
+RV-0136,"Pesan teh manis: suka banget sama sotonya, tidak mengecewakan.",positif,dummy_template
+RV-0137,"Rasanya mantap, jeruk manis nya juara. mantap.",positif,dummy_template
+RV-0138,"Pesan soto ceker: pesan lewat qr gampang banget, recommended!",positif,dummy_template
+RV-0139,"Pesan teh manis: porsinya kurang banyak, tolong dibenahi.",negatif,dummy_template
+RV-0140,"Pesan soto ceker: sotonya enak banget, recommended!",positif,dummy_template
+RV-0141,Cekernya empuk dan bumbunya meresap.,positif,dummy_template
+RV-0142,Sotonya enak banget. top pokoknya.,positif,dummy_template
+RV-0143,"Pesan soto ceker: kuahnya terlalu asin, sayang sekali.",negatif,dummy_template
+RV-0144,"Cekernya empuk dan bumbunya meresap, kopi nya juara.",positif,dummy_template
+RV-0145,Harganya murah buat mahasiswa. bakal ajak teman kuliah ke sini.,positif,dummy_template
+RV-0146,"Pesan kopi: daging sapinya empuk, langganan deh.",positif,dummy_template
+RV-0147,"Pesan lewat QR gampang banget, kopi nya juara. mantap.",positif,dummy_template
+RV-0148,"Rasanya mantap, teh manis nya juara. mantap.",positif,dummy_template
+RV-0149,Daging sapinya empuk. mantap.,positif,dummy_template
+RV-0150,Pesanan datang tepat waktu. worth it banget.,positif,dummy_template
+RV-0151,"Suka banget sama sotonya, jeruk manis nya juara. pasti balik lagi.",positif,dummy_template
+RV-0152,"Pesan teh manis: pembayaran qris gagal terus, sayang sekali.",negatif,dummy_template
+RV-0153,"Porsinya kurang banyak, jeruk manis nya biasa saja. tolong dibenahi.",negatif,dummy_template
+RV-0154,"Porsinya pas dan puas, kopi nya juara. worth it banget.",positif,dummy_template
+RV-0155,"Pelayanan cepat, soto sapi nya juara. mantap.",positif,dummy_template
+RV-0156,"Pesan soto ayam: pembayaran qris gagal terus, kurang puas.",negatif,dummy_template
+RV-0157,"Pesan kopi: daging sapinya empuk, worth it banget.",positif,dummy_template
+RV-0158,Suka banget sama sotonya. bakal ajak teman kuliah ke sini.,positif,dummy_template
+RV-0159,Cekernya empuk dan bumbunya meresap. tidak mengecewakan.,positif,dummy_template
+RV-0160,"Sotonya hambar, soto ceker nya biasa saja. tolong dibenahi.",negatif,dummy_template
+RV-0161,"Pesan soto sapi: pesan lewat qr gampang banget, pasti balik lagi.",positif,dummy_template
+RV-0162,"Pesan soto sapi: datang siang tapi sotonya sudah habis, mikir-mikir buat balik lagi.",negatif,dummy_template
+RV-0163,"Pesan soto ceker: rasanya mantap, langganan deh.",positif,dummy_template
+RV-0164,Tempatnya penuh dan berisik.,negatif,dummy_template
+RV-0165,Daging sapinya empuk. bakal ajak teman kuliah ke sini.,positif,dummy_template
+RV-0166,"Tempatnya penuh dan berisik, jeruk manis nya biasa saja.",negatif,dummy_template
+RV-0167,"Pesan soto ayam: sotonya enak banget, top pokoknya.",positif,dummy_template
+RV-0168,"Pesan soto sapi: cekernya empuk dan bumbunya meresap, tidak mengecewakan.",positif,dummy_template
+RV-0169,Sotonya hambar.,negatif,dummy_template
+RV-0170,"Daging sapinya empuk, teh manis nya juara. langganan deh.",positif,dummy_template
+RV-0171,"Pesan teh manis: kuah hangat, cocok buat sarapan, tidak mengecewakan.",positif,dummy_template
+RV-0172,Harganya murah buat mahasiswa.,positif,dummy_template
+RV-0173,"Pesan jeruk manis: nunggu pesanan terlalu lama, semoga diperbaiki.",negatif,dummy_template
+RV-0174,"Kuah hangat, cocok buat sarapan, soto sapi nya juara. mantap.",positif,dummy_template
+RV-0175,Pelayanan cepat.,positif,dummy_template
+RV-0176,"Pesanan datang tepat waktu, soto ceker nya juara. bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0177,"Pesan soto sapi: sotonya enak banget,",positif,dummy_template
+RV-0178,"Pesan soto ayam: nunggu pesanan terlalu lama, agak kecewa.",negatif,dummy_template
+RV-0179,"Pesan soto ceker: daging sapinya empuk, pasti balik lagi.",positif,dummy_template
+RV-0180,"Pesan teh manis: estimasi waktunya tidak sesuai,",negatif,dummy_template
+RV-0181,"Pesan jeruk manis: rasanya mantap, worth it banget.",positif,dummy_template
+RV-0182,"Menu favorit sudah habis, soto sapi nya biasa saja. semoga diperbaiki.",negatif,dummy_template
+RV-0183,Sotonya enak banget. tidak mengecewakan.,positif,dummy_template
+RV-0184,"Cekernya empuk dan bumbunya meresap, teh manis nya juara. top pokoknya.",positif,dummy_template
+RV-0185,"Pesan soto sapi: daging sapinya empuk, langganan deh.",positif,dummy_template
+RV-0186,"Pesan soto ayam: kuahnya kurang panas,",negatif,dummy_template
+RV-0187,"Rasanya mantap, soto ayam nya juara. recommended!",positif,dummy_template
+RV-0188,"Pesan jeruk manis: porsinya pas dan puas, mantap.",positif,dummy_template
+RV-0189,"Harganya murah buat mahasiswa, kopi nya juara. tidak mengecewakan.",positif,dummy_template
+RV-0190,Sotonya enak banget. recommended!,positif,dummy_template
+RV-0191,"Pesanan datang tepat waktu, kopi nya juara. worth it banget.",positif,dummy_template
+RV-0192,"Porsinya pas dan puas, soto sapi nya juara.",positif,dummy_template
+RV-0193,"Pesan soto ceker: porsinya pas dan puas, recommended!",positif,dummy_template
+RV-0194,"Pembayaran QRIS gagal terus, kopi nya biasa saja. agak kecewa.",negatif,dummy_template
+RV-0195,"Suka banget sama sotonya, kopi nya juara. mantap.",positif,dummy_template
+RV-0196,Datang siang tapi sotonya sudah habis. sayang sekali.,negatif,dummy_template
+RV-0197,"Pesan lewat QR gampang banget, jeruk manis nya juara. worth it banget.",positif,dummy_template
+RV-0198,"Sotonya enak banget, soto sapi nya juara. langganan deh.",positif,dummy_template
+RV-0199,Pesan lewat QR gampang banget. recommended!,positif,dummy_template
+RV-0200,"Sotonya enak banget, soto sapi nya juara. pasti balik lagi.",positif,dummy_template
+RV-0201,"Pesan soto sapi: tempatnya penuh dan berisik, sayang sekali.",negatif,dummy_template
+RV-0202,"Pesanan sempat salah, jeruk manis nya biasa saja. agak kecewa.",negatif,dummy_template
+RV-0203,Pesanan datang tepat waktu.,positif,dummy_template
+RV-0204,Suka banget sama sotonya. mantap.,positif,dummy_template
+RV-0205,Pelayanan cepat. langganan deh.,positif,dummy_template
+RV-0206,"Pesan soto sapi: kuah hangat, cocok buat sarapan, worth it banget.",positif,dummy_template
+RV-0207,"Pesanan sempat salah, kopi nya biasa saja. semoga diperbaiki.",negatif,dummy_template
+RV-0208,"Sotonya enak banget, jeruk manis nya juara. tidak mengecewakan.",positif,dummy_template
+RV-0209,"Pesan soto ayam: porsinya pas dan puas, bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0210,"Pesan soto ayam: pembayaran qris gagal terus, sayang sekali.",negatif,dummy_template
+RV-0211,"Pesan lewat QR gampang banget, soto sapi nya juara. mantap.",positif,dummy_template
+RV-0212,"Pesanan datang tepat waktu, soto ceker nya juara. pasti balik lagi.",positif,dummy_template
+RV-0213,"Kuah hangat, cocok buat sarapan, soto sapi nya juara. langganan deh.",positif,dummy_template
+RV-0214,"Daging sapinya empuk, kopi nya juara. mantap.",positif,dummy_template
+RV-0215,"Pesan jeruk manis: pelayanan cepat, mantap.",positif,dummy_template
+RV-0216,Tempatnya penuh dan berisik. sayang sekali.,negatif,dummy_template
+RV-0217,"Pesanan datang tepat waktu, jeruk manis nya juara. recommended!",positif,dummy_template
+RV-0218,Daging sapinya empuk. pasti balik lagi.,positif,dummy_template
+RV-0219,"Pesanan datang tepat waktu, kopi nya juara. langganan deh.",positif,dummy_template
+RV-0220,"Kuahnya gurih dan segar, soto ceker nya juara. recommended!",positif,dummy_template
+RV-0221,"Porsinya pas dan puas, teh manis nya juara. pasti balik lagi.",positif,dummy_template
+RV-0222,Suka banget sama sotonya. worth it banget.,positif,dummy_template
+RV-0223,"Pesan teh manis: sotonya enak banget, recommended!",positif,dummy_template
+RV-0224,"Pesan soto ceker: cekernya empuk dan bumbunya meresap, tidak mengecewakan.",positif,dummy_template
+RV-0225,Pesanan sempat salah. tolong dibenahi.,negatif,dummy_template
+RV-0226,"Pesan soto ayam: kuahnya gurih dan segar, recommended!",positif,dummy_template
+RV-0227,"Kuah hangat, cocok buat sarapan, soto sapi nya juara. worth it banget.",positif,dummy_template
+RV-0228,"Kuahnya kurang panas, teh manis nya biasa saja. kurang puas.",negatif,dummy_template
+RV-0229,"Pesan soto ceker: cekernya empuk dan bumbunya meresap,",positif,dummy_template
+RV-0230,"Pesan soto ceker: harganya murah buat mahasiswa, bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0231,"Pesan soto ceker: antrenya lama banget, kurang puas.",negatif,dummy_template
+RV-0232,Kuahnya gurih dan segar. mantap.,positif,dummy_template
+RV-0233,"Suka banget sama sotonya, jeruk manis nya juara. langganan deh.",positif,dummy_template
+RV-0234,Cekernya empuk dan bumbunya meresap. mantap.,positif,dummy_template
+RV-0235,"Pesan kopi: rasanya mantap, worth it banget.",positif,dummy_template
+RV-0236,"Cekernya empuk dan bumbunya meresap, kopi nya juara. pasti balik lagi.",positif,dummy_template
+RV-0237,"Pesan teh manis: menu favorit sudah habis,",negatif,dummy_template
+RV-0238,Pembayaran QRIS gagal terus. sayang sekali.,negatif,dummy_template
+RV-0239,"Pesan jeruk manis: sotonya enak banget, bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0240,"Pesan kopi: cekernya empuk dan bumbunya meresap, tidak mengecewakan.",positif,dummy_template
+RV-0241,"Rasanya mantap, soto ceker nya juara. mantap.",positif,dummy_template
+RV-0242,Kuahnya gurih dan segar. pasti balik lagi.,positif,dummy_template
+RV-0243,"Pesan soto sapi: harganya murah buat mahasiswa, worth it banget.",positif,dummy_template
+RV-0244,"Pesan kopi: pesan lewat qr gampang banget, worth it banget.",positif,dummy_template
+RV-0245,Sotonya enak banget. mantap.,positif,dummy_template
+RV-0246,"Pesan soto sapi: pelayanan cepat, recommended!",positif,dummy_template
+RV-0247,"Pesan jeruk manis: suka banget sama sotonya, pasti balik lagi.",positif,dummy_template
+RV-0248,"Pesan soto ceker: porsinya kurang banyak, kurang puas.",negatif,dummy_template
+RV-0249,"Porsinya pas dan puas, jeruk manis nya juara. worth it banget.",positif,dummy_template
+RV-0250,"Cekernya empuk dan bumbunya meresap, jeruk manis nya juara. langganan deh.",positif,dummy_template
+RV-0251,"Kuah hangat, cocok buat sarapan. bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0252,"Cekernya empuk dan bumbunya meresap, soto sapi nya juara. langganan deh.",positif,dummy_template
+RV-0253,"Kuahnya gurih dan segar, soto ayam nya juara. top pokoknya.",positif,dummy_template
+RV-0254,"Nunggu pesanan terlalu lama, teh manis nya biasa saja.",negatif,dummy_template
+RV-0255,"Pesan soto ayam: pelayanan cepat, recommended!",positif,dummy_template
+RV-0256,Cekernya empuk dan bumbunya meresap. recommended!,positif,dummy_template
+RV-0257,"Pelayanan cepat, soto ceker nya juara. top pokoknya.",positif,dummy_template
+RV-0258,"Cekernya empuk dan bumbunya meresap, soto sapi nya juara. top pokoknya.",positif,dummy_template
+RV-0259,"Harganya murah buat mahasiswa, soto ayam nya juara. top pokoknya.",positif,dummy_template
+RV-0260,"Rasanya mantap, teh manis nya juara. top pokoknya.",positif,dummy_template
+RV-0261,"Porsinya pas dan puas, teh manis nya juara. worth it banget.",positif,dummy_template
+RV-0262,"Porsinya pas dan puas, soto sapi nya juara. langganan deh.",positif,dummy_template
+RV-0263,"Pesan teh manis: porsinya pas dan puas,",positif,dummy_template
+RV-0264,Pembayaran QRIS gagal terus. semoga diperbaiki.,negatif,dummy_template
+RV-0265,"Datang siang tapi sotonya sudah habis, soto sapi nya biasa saja. tolong dibenahi.",negatif,dummy_template
+RV-0266,"Porsinya pas dan puas, soto ayam nya juara. mantap.",positif,dummy_template
+RV-0267,"Pesan kopi: sotonya hambar, sayang sekali.",negatif,dummy_template
+RV-0268,"Kuahnya terlalu asin, kopi nya biasa saja.",negatif,dummy_template
+RV-0269,Rasanya mantap. pasti balik lagi.,positif,dummy_template
+RV-0270,Kuahnya gurih dan segar. langganan deh.,positif,dummy_template
+RV-0271,"Pesan jeruk manis: porsinya pas dan puas, bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0272,"Kuahnya gurih dan segar, kopi nya juara. recommended!",positif,dummy_template
+RV-0273,"Pesan kopi: kuahnya gurih dan segar, langganan deh.",positif,dummy_template
+RV-0274,"Pesan jeruk manis: daging sapinya empuk, top pokoknya.",positif,dummy_template
+RV-0275,"Estimasi waktunya tidak sesuai, teh manis nya biasa saja. sayang sekali.",negatif,dummy_template
+RV-0276,"Pesan jeruk manis: kuahnya terlalu asin,",negatif,dummy_template
+RV-0277,"Pesan jeruk manis: daging sapinya empuk, mantap.",positif,dummy_template
+RV-0278,"Rasanya mantap, kopi nya juara. bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0279,"Rasanya mantap, soto sapi nya juara. bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0280,"Pesan soto ceker: kuahnya gurih dan segar,",positif,dummy_template
+RV-0281,"Pesan teh manis: porsinya kurang banyak, kurang puas.",negatif,dummy_template
+RV-0282,"Pesanan sempat salah, soto ayam nya biasa saja. kurang puas.",negatif,dummy_template
+RV-0283,"Sotonya enak banget, teh manis nya juara. bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0284,"Menu favorit sudah habis, teh manis nya biasa saja. semoga diperbaiki.",negatif,dummy_template
+RV-0285,"Nunggu pesanan terlalu lama, soto ayam nya biasa saja.",negatif,dummy_template
+RV-0286,"Suka banget sama sotonya, jeruk manis nya juara. worth it banget.",positif,dummy_template
+RV-0287,"Pesan soto ayam: menu favorit sudah habis,",negatif,dummy_template
+RV-0288,"Pesanan datang tepat waktu, soto sapi nya juara.",positif,dummy_template
+RV-0289,"Pesanan sempat salah, soto ceker nya biasa saja. tolong dibenahi.",negatif,dummy_template
+RV-0290,"Porsinya pas dan puas, soto ceker nya juara. bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0291,"Estimasi waktunya tidak sesuai, soto ceker nya biasa saja.",negatif,dummy_template
+RV-0292,"Porsinya pas dan puas, teh manis nya juara. langganan deh.",positif,dummy_template
+RV-0293,Antrenya lama banget. agak kecewa.,negatif,dummy_template
+RV-0294,Pesan lewat QR gampang banget. top pokoknya.,positif,dummy_template
+RV-0295,"Kuahnya gurih dan segar, soto sapi nya juara. pasti balik lagi.",positif,dummy_template
+RV-0296,"Pelayanan cepat, soto ceker nya juara. pasti balik lagi.",positif,dummy_template
+RV-0297,"Porsinya kurang banyak, teh manis nya biasa saja.",negatif,dummy_template
+RV-0298,Kuahnya terlalu asin.,negatif,dummy_template
+RV-0299,"Pesan soto ayam: porsinya pas dan puas, top pokoknya.",positif,dummy_template
+RV-0300,Kuahnya kurang panas. semoga diperbaiki.,negatif,dummy_template
+RV-0301,"Pesan teh manis: pesanan datang tepat waktu, langganan deh.",positif,dummy_template
+RV-0302,"Pesan soto ayam: nunggu pesanan terlalu lama,",negatif,dummy_template
+RV-0303,"Pesan jeruk manis: daging sapinya empuk, tidak mengecewakan.",positif,dummy_template
+RV-0304,"Pesan soto sapi: kuah hangat, cocok buat sarapan, mantap.",positif,dummy_template
+RV-0305,Daging sapinya empuk. tidak mengecewakan.,positif,dummy_template
+RV-0306,"Daging sapinya empuk, kopi nya juara. worth it banget.",positif,dummy_template
+RV-0307,"Pesan soto sapi: nunggu pesanan terlalu lama, mikir-mikir buat balik lagi.",negatif,dummy_template
+RV-0308,"Pembayaran QRIS gagal terus, soto sapi nya biasa saja. agak kecewa.",negatif,dummy_template
+RV-0309,"Kuah hangat, cocok buat sarapan, soto ceker nya juara. recommended!",positif,dummy_template
+RV-0310,"Kuahnya kurang panas, teh manis nya biasa saja. sayang sekali.",negatif,dummy_template
+RV-0311,"Pesan lewat QR gampang banget, soto ayam nya juara. worth it banget.",positif,dummy_template
+RV-0312,"Harganya murah buat mahasiswa, teh manis nya juara. top pokoknya.",positif,dummy_template
+RV-0313,"Pesan kopi: porsinya pas dan puas, pasti balik lagi.",positif,dummy_template
+RV-0314,"Pesan soto ceker: pembayaran qris gagal terus, tolong dibenahi.",negatif,dummy_template
+RV-0315,"Cekernya empuk dan bumbunya meresap, jeruk manis nya juara.",positif,dummy_template
+RV-0316,"Pesan soto ayam: porsinya pas dan puas,",positif,dummy_template
+RV-0317,"Suka banget sama sotonya, soto ceker nya juara. top pokoknya.",positif,dummy_template
+RV-0318,"Pesan jeruk manis: estimasi waktunya tidak sesuai, tolong dibenahi.",negatif,dummy_template
+RV-0319,Rasanya mantap. bakal ajak teman kuliah ke sini.,positif,dummy_template
+RV-0320,"Rasanya mantap, soto ceker nya juara. top pokoknya.",positif,dummy_template
+RV-0321,"Pesan kopi: suka banget sama sotonya,",positif,dummy_template
+RV-0322,"Kuah hangat, cocok buat sarapan. mantap.",positif,dummy_template
+RV-0323,"Menu favorit sudah habis, soto ayam nya biasa saja. agak kecewa.",negatif,dummy_template
+RV-0324,"Pesan soto ceker: rasanya mantap,",positif,dummy_template
+RV-0325,"Pesan soto sapi: pelayanan cepat, worth it banget.",positif,dummy_template
+RV-0326,Rasanya mantap. recommended!,positif,dummy_template
+RV-0327,"Pesan soto ceker: porsinya pas dan puas, top pokoknya.",positif,dummy_template
+RV-0328,"Kuahnya kurang panas, soto sapi nya biasa saja. mikir-mikir buat balik lagi.",negatif,dummy_template
+RV-0329,"Harganya murah buat mahasiswa, teh manis nya juara.",positif,dummy_template
+RV-0330,"Rasanya mantap, kopi nya juara. worth it banget.",positif,dummy_template
+RV-0331,Menu favorit sudah habis. tolong dibenahi.,negatif,dummy_template
+RV-0332,"Pesan soto sapi: suka banget sama sotonya, pasti balik lagi.",positif,dummy_template
+RV-0333,"Pesan soto ayam: cekernya empuk dan bumbunya meresap, mantap.",positif,dummy_template
+RV-0334,"Cekernya empuk dan bumbunya meresap, soto sapi nya juara. pasti balik lagi.",positif,dummy_template
+RV-0335,"Daging sapinya empuk, soto ayam nya juara. bakal ajak teman kuliah ke sini.",positif,dummy_template
+RV-0336,"Pesan soto ayam: pesan lewat qr gampang banget, recommended!",positif,dummy_template
+RV-0337,"Pesan kopi: kuahnya gurih dan segar, worth it banget.",positif,dummy_template
+RV-0338,"Pelayanan cepat, soto sapi nya juara. top pokoknya.",positif,dummy_template
+RV-0339,"Kuah hangat, cocok buat sarapan. pasti balik lagi.",positif,dummy_template
+RV-0340,Pesanan datang tepat waktu. tidak mengecewakan.,positif,dummy_template
+RV-0341,Pelayanan cepat. tidak mengecewakan.,positif,dummy_template
+RV-0342,"Pesan kopi: rasanya mantap, pasti balik lagi.",positif,dummy_template
+RV-0343,"Porsinya kurang banyak, jeruk manis nya biasa saja. mikir-mikir buat balik lagi.",negatif,dummy_template
+RV-0344,Antrenya lama banget. sayang sekali.,negatif,dummy_template
+RV-0345,"Daging sapinya empuk, soto sapi nya juara. langganan deh.",positif,dummy_template
+RV-0346,"Pesan soto ayam: rasanya mantap, worth it banget.",positif,dummy_template
+RV-0347,"Harganya murah buat mahasiswa, kopi nya juara. top pokoknya.",positif,dummy_template

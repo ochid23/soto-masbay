@@ -1,0 +1,15 @@
+# Layanan AI Soto MasBay (Python 3.11+)
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+httpx>=0.27
+sqlalchemy>=2.0
+psycopg2-binary>=2.9  # driver PostgreSQL (Neon di produksi)
+pandas>=2.1
+numpy>=1.26
+scikit-learn>=1.9,<2.0  # selaras dengan ml/artifacts/sentiment_model.joblib (1.9.1)
+joblib>=1.3
+openpyxl>=3.1        # membaca dataset_sentimen_masbay.xlsx (build_dataset.py)
+matplotlib>=3.8      # confusion matrix (train_evaluate.py)
+# pengujian
+pytest>=8

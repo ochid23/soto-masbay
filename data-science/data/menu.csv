@@ -1,0 +1,15 @@
+menu_id,menu_item,category,variant,unit_price
+M01,Soto Ayam Nasi,Makanan,Nasi,10000
+M02,Soto Sapi Nasi,Makanan,Nasi,11000
+M03,Soto Ceker Nasi,Makanan,Nasi,10000
+M04,Soto Ayam Pisah,Makanan,Pisah,12000
+M05,Soto Sapi Pisah,Makanan,Pisah,13000
+M06,Soto Ceker Pisah,Makanan,Pisah,12000
+M07,+ Ceker,Tambahan,-,1000
+M08,+ Sayap,Tambahan,-,4000
+M09,+ Kepala,Tambahan,-,5000
+M10,Teh Manis,Minuman,-,3000
+M11,Jeruk Manis,Minuman,-,4000
+M12,Nutrisari,Minuman,-,3000
+M13,Kopi,Minuman,-,4000
+M14,Air Es,Minuman,-,1000

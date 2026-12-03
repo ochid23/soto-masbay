@@ -1,0 +1,38 @@
+tabel,kolom,deskripsi,tipe,contoh,nilai_valid,asal_data
+menu,menu_id,ID unik menu,string,M01,M01-M14,Daftar menu resmi Soto MasBay (diizinkan owner)
+menu,menu_item,Nama menu,string,Soto Ayam Nasi,sesuai daftar menu,Daftar menu resmi
+menu,category,Kategori menu,string,Makanan,Makanan / Tambahan / Minuman,Daftar menu resmi
+menu,variant,Varian penyajian (arti Nasi/Pisah adalah ASUMSI; konfirmasi owner),string,Nasi,Nasi / Pisah / -,Daftar menu resmi + asumsi tim
+menu,unit_price,Harga satuan (Rp),integer,10000,1000-13000,Daftar menu resmi
+orders,order_id,ID unik pesanan,string,ORD-20260901-00001,format ORD-YYYYMMDD-nnnnn,Dummy (dibuat skrip)
+orders,order_datetime,Waktu pesanan dibuat,datetime,2026-09-01 08:00:00,08:00-13:59,Dummy; pola jam dari keterangan owner/tim
+orders,table_number,Nomor meja (0 = tidak tercatat setelah cleaning),integer,11,1-12 (jumlah meja ASUMSI),Dummy
+orders,payment_method,Metode pembayaran,string,QRIS,QRIS / Tunai / Tidak Diketahui,Dummy; proporsi ASUMSI
+orders,payment_status,Status pembayaran,string,Berhasil,Berhasil / Gagal / Kedaluwarsa / Menunggu (API: lunas/gagal/kedaluwarsa/belum_bayar),Dummy & Aplikasi
+orders,total_items,Jumlah seluruh item dalam pesanan,integer,3,>=1,Dummy (dihitung dari items) & Aplikasi
+orders,total_price,Total harga pesanan (Rp),integer,23000,>0 dan sama dengan jumlah subtotal item,Dummy (dihitung dari items) & Aplikasi
+orders,queue_length,Jumlah pesanan masuk dalam 12 menit sebelumnya pada hari yang sama,integer,5,0-20,Dummy (dihitung dari waktu pesanan) & Aplikasi
+orders,wait_time_minutes,Waktu tunggu aktual sampai pesanan siap (menit); kosong jika pembayaran tidak berhasil,float,8.2,2-60,Dummy: 3 + 0.8*queue + 0.4*items + noise; Aplikasi: selisih paid_at ke completed_at
+orders,order_status,Status pesanan,string,Selesai,Belum Masuk Antrean / Diterima / Diproses / Selesai,Dummy & Aplikasi
+orders,data_source,Label asal data,string,dummy,dummy / app,Tim DS & Back-End
+orders,date,Tanggal pesanan (turunan),date,2026-09-01,-,Turunan saat cleaning
+orders,hour,Jam pesanan (turunan),integer,9,8-13,Turunan saat cleaning
+orders,day_name,Nama hari (turunan; bahasa Inggris),string,Tuesday,Monday-Sunday,Turunan saat cleaning
+orders,is_weekend,Akhir pekan atau bukan (turunan),boolean,False,True / False,Turunan saat cleaning
+order_items,order_id,ID pesanan (relasi ke orders),string,ORD-20260901-00001,harus ada di orders,Dummy
+order_items,menu_id,ID menu (relasi ke menu),string,M01,M01-M14,Dummy
+order_items,menu_item,Nama menu,string,Soto Ayam Nasi,sesuai menu,Dummy
+order_items,category,Kategori menu,string,Makanan,Makanan / Tambahan / Minuman,Dummy
+order_items,quantity,Jumlah item,integer,2,>=1,Dummy
+order_items,unit_price,Harga satuan (Rp),integer,10000,sesuai menu,Dummy
+order_items,subtotal,quantity x unit_price (Rp),integer,20000,>0,Dummy
+transactions_flat,(semua kolom order_items + orders),1 baris per item dengan kolom pesanan diulang; dipakai dashboard dan unggah CSV,-,-,-,Gabungan hasil cleaning
+reviews,review_id,ID ulasan,string,RV-0001,-,Dummy
+reviews,review_text,Teks ulasan pelanggan,string,Pelayanan cepat... juara,tidak kosong,Dummy dari template kalimat (BUKAN ulasan asli)
+reviews,sentiment,Label sentimen,string,positif,positif / negatif (sengaja tidak seimbang),Dummy
+reviews,data_source,Label asal data,string,dummy_template,dummy_template,Tim DS
+masbay_reviews_labeled,id,ID urut ulasan asli Google Maps (lokasi file: gen-ai/gen-ai/data/masbay_reviews_labeled.csv),integer,1,1-31,Google Maps Soto MasBay (asli; dianonimkan)
+masbay_reviews_labeled,tanggal,Tanggal publikasi ulasan,date,2026-11-18,YYYY-MM-DD,Google Maps Soto MasBay (asli)
+masbay_reviews_labeled,ulasan,Teks ulasan asli pelanggan (tanpa nama/foto/ID reviewer),string,Sotonya enak dan segar...,tidak kosong,Google Maps Soto MasBay (asli; dianonimkan)
+masbay_reviews_labeled,label,Label sentimen ulasan (manual),string,positif,positif / negatif (seluruh 31 ulasan MasBay berlabel positif),Tim Gen AI & DS
+masbay_reviews_labeled,sumber,Asal sumber ulasan,string,google_maps_masbay,google_maps_masbay,Tim Gen AI
