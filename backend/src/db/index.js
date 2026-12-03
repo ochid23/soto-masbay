@@ -6,11 +6,22 @@ export function createDb(config) {
   if (config.databaseUrl) {
     const normalized = config.databaseUrl.replace(/^postgres:\/\//, 'postgresql://')
     const needsSsl = /neon\.tech|render\.com|supabase\.co|supabase\.com|sslmode=require/i.test(normalized)
+    let connectionString = normalized
+    if (needsSsl) {
+      // Hapus sslmode dari query string agar pg v8 tidak menimpa opsi rejectUnauthorized: false
+      try {
+        const u = new URL(normalized)
+        u.searchParams.delete('sslmode')
+        connectionString = u.toString()
+      } catch {
+        // biarkan apa adanya jika parsing gagal
+      }
+    }
     return knex({
       client: 'pg',
       connection: needsSsl
-        ? { connectionString: normalized, ssl: { rejectUnauthorized: false } }
-        : normalized,
+        ? { connectionString, ssl: { rejectUnauthorized: false } }
+        : connectionString,
       pool: { min: 0, max: 10 },
     })
   }
