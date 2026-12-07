@@ -44,15 +44,20 @@ class Settings:
 
     @property
     def llm_base_url(self) -> str:
+        if self.llm_provider == "vertex" or self.llm_api_key.startswith("AQ."):
+            return "https://aiplatform.googleapis.com/v1"
         if self.llm_provider == "gemini":
             return "https://generativelanguage.googleapis.com/v1beta/openai"
         return "https://openrouter.ai/api/v1"
 
     @property
     def llm_model_name(self) -> str:
-        if self.llm_model:
-            return self.llm_model
-        return "gemini-2.5-flash" if self.llm_provider == "gemini" else "google/gemini-2.5-flash"
+        model = self.llm_model
+        if self.llm_provider in ("gemini", "vertex") or self.llm_api_key.startswith("AQ."):
+            if model.startswith("google/"):
+                model = model[len("google/"):]
+            return model or "gemini-2.5-flash"
+        return model or "google/gemini-2.5-flash"
 
 
 def get_settings() -> Settings:

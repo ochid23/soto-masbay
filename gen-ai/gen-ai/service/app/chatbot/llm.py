@@ -1,6 +1,7 @@
-"""Klien LLM tipis (OpenRouter / Gemini lewat endpoint kompatibel OpenAI chat-completions)."""
+"""Klien LLM tipis (OpenRouter / Gemini OpenAI-compat / Vertex AI Express Mode)."""
 from __future__ import annotations
 
+import json
 import httpx
 
 
@@ -16,26 +17,122 @@ class LLMQuotaExceeded(LLMUnavailable):
     """Kuota gratis atau batas permintaan API LLM terlampaui (HTTP 429)."""
 
 
+def _to_vertex_payload(messages: list[dict], tools: list[dict] | None) -> dict:
+    """Konversi format messages/tools OpenAI ke format native Vertex AI generateContent."""
+    system_texts: list[str] = []
+    contents: list[dict] = []
+    call_id_to_name: dict[str, str] = {}
+
+    for m in messages:
+        role = m.get("role")
+        if role == "system":
+            if m.get("content"):
+                system_texts.append(str(m["content"]))
+        elif role == "user":
+            contents.append({"role": "user", "parts": [{"text": str(m.get("content") or "")}]})
+        elif role == "assistant":
+            parts: list[dict] = []
+            if m.get("content"):
+                parts.append({"text": str(m["content"])})
+            for tc in m.get("tool_calls") or []:
+                fn = tc.get("function") or {}
+                name = fn.get("name", "")
+                if tc.get("id"):
+                    call_id_to_name[tc["id"]] = name
+                raw_args = fn.get("arguments") or "{}"
+                try:
+                    args_obj = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
+                except ValueError:
+                    args_obj = {}
+                parts.append({"functionCall": {"name": name, "args": args_obj}})
+            if parts:
+                contents.append({"role": "model", "parts": parts})
+        elif role == "tool":
+            fn_name = call_id_to_name.get(m.get("tool_call_id", ""), "tool")
+            raw_res = m.get("content") or "{}"
+            try:
+                res_obj = json.loads(raw_res) if isinstance(raw_res, str) else {"result": raw_res}
+            except ValueError:
+                res_obj = {"result": str(raw_res)}
+            if not isinstance(res_obj, dict):
+                res_obj = {"result": res_obj}
+            contents.append({
+                "role": "user",
+                "parts": [{"functionResponse": {"name": fn_name, "response": res_obj}}],
+            })
+
+    payload: dict = {
+        "contents": contents,
+        "generationConfig": {"temperature": 0.2},
+    }
+    if system_texts:
+        payload["systemInstruction"] = {"parts": [{"text": "\n\n".join(system_texts)}]}
+    if tools:
+        decls = []
+        for t in tools:
+            fn = t.get("function") or {}
+            decl = {"name": fn.get("name"), "description": fn.get("description", "")}
+            params = fn.get("parameters") or {}
+            if params.get("properties"):
+                decl["parameters"] = params
+            decls.append(decl)
+        payload["tools"] = [{"functionDeclarations": decls}]
+    return payload
+
+
+def _from_vertex_response(data: dict) -> dict:
+    """Konversi respons native Vertex AI generateContent ke format message OpenAI."""
+    parts = data["candidates"][0]["content"]["parts"]
+    texts: list[str] = []
+    tool_calls: list[dict] = []
+    for i, part in enumerate(parts):
+        if "text" in part:
+            texts.append(part["text"])
+        if "functionCall" in part:
+            fc = part["functionCall"]
+            tool_calls.append({
+                "id": f"call_{i}",
+                "type": "function",
+                "function": {
+                    "name": fc["name"],
+                    "arguments": json.dumps(fc.get("args") or {}),
+                },
+            })
+    msg: dict = {"content": "\n".join(texts).strip()}
+    if tool_calls:
+        msg["tool_calls"] = tool_calls
+    return msg
+
+
 class LLMClient:
     def __init__(self, base_url: str, api_key: str, model: str, timeout: float = 30.0,
                  transport: httpx.BaseTransport | None = None):
         self.base_url, self.api_key, self.model, self.timeout = base_url.rstrip("/"), api_key, model, timeout
         self._transport = transport
 
+    @property
+    def _is_vertex(self) -> bool:
+        return "aiplatform.googleapis.com" in self.base_url or self.api_key.startswith("AQ.")
+
     def chat(self, messages: list[dict], tools: list[dict] | None = None) -> dict:
         if not self.api_key:
             raise LLMUnavailable("Asisten bisnis sedang tidak tersedia (LLM_API_KEY belum diisi).")
-        payload: dict = {"model": self.model, "messages": messages, "temperature": 0.2}
-        if tools:
-            payload["tools"] = tools
-            payload["tool_choice"] = "auto"
+
+        if self._is_vertex:
+            url = f"{self.base_url}/publishers/google/models/{self.model}:generateContent"
+            headers = {"x-goog-api-key": self.api_key, "Content-Type": "application/json"}
+            payload = _to_vertex_payload(messages, tools)
+        else:
+            url = f"{self.base_url}/chat/completions"
+            headers = {"Authorization": f"Bearer {self.api_key}"}
+            payload = {"model": self.model, "messages": messages, "temperature": 0.2}
+            if tools:
+                payload["tools"] = tools
+                payload["tool_choice"] = "auto"
+
         try:
             with httpx.Client(timeout=self.timeout, transport=self._transport) as client:
-                r = client.post(
-                    f"{self.base_url}/chat/completions",
-                    json=payload,
-                    headers={"Authorization": f"Bearer {self.api_key}"},
-                )
+                r = client.post(url, json=payload, headers=headers)
         except httpx.TimeoutException as exc:
             raise LLMTimeout(
                 "Layanan AI membutuhkan waktu terlalu lama untuk merespons. Silakan coba lagi beberapa saat lagi."
@@ -63,7 +160,10 @@ class LLMClient:
             )
 
         try:
-            return r.json()["choices"][0]["message"]
+            data = r.json()
+            if self._is_vertex:
+                return _from_vertex_response(data)
+            return data["choices"][0]["message"]
         except (KeyError, IndexError, ValueError, TypeError) as exc:
             raise LLMUnavailable(
                 "Asisten bisnis sedang tidak tersedia karena balasan layanan AI tidak valid. Silakan coba lagi."
