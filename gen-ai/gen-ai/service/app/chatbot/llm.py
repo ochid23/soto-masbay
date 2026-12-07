@@ -162,8 +162,19 @@ class LLMClient:
                 "Asisten bisnis sedang tidak tersedia karena kunci API layanan AI tidak valid. Silakan hubungi pengelola."
             )
         if r.status_code != 200:
+            detail = ""
+            try:
+                err_obj = r.json()
+                if isinstance(err_obj, dict):
+                    err_inner = err_obj.get("error")
+                    if isinstance(err_inner, dict) and err_inner.get("message"):
+                        detail = f" — {str(err_inner['message'])[:160]}"
+                    elif isinstance(err_inner, str):
+                        detail = f" — {err_inner[:160]}"
+            except ValueError:
+                pass
             raise LLMUnavailable(
-                f"Asisten bisnis sedang tidak tersedia (layanan AI membalas HTTP {r.status_code}). Silakan coba lagi nanti."
+                f"Asisten bisnis sedang tidak tersedia (layanan AI membalas HTTP {r.status_code}{detail}). Silakan coba lagi nanti."
             )
 
         try:
