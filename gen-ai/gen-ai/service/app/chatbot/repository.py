@@ -54,10 +54,16 @@ def _parse_dt(value) -> datetime | None:
 
 
 def normalize_database_url(url: str) -> str:
-    """Normalisasi URL database agar kompatibel dengan SQLAlchemy 2.x (postgres:// -> postgresql://)."""
+    """Normalisasi URL database agar kompatibel dengan SQLAlchemy 2.0 & 2.1 (psycopg2/psycopg)."""
     cleaned = (url or "").strip()
     if cleaned.startswith("postgres://"):
-        return "postgresql://" + cleaned[len("postgres://"):]
+        cleaned = "postgresql://" + cleaned[len("postgres://"):]
+    if cleaned.startswith("postgresql://"):
+        try:
+            import psycopg2  # noqa: F401, PLC0415
+            return "postgresql+psycopg2://" + cleaned[len("postgresql://"):]
+        except ImportError:
+            pass
     return cleaned
 
 
