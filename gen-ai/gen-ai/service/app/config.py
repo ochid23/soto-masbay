@@ -56,8 +56,8 @@ class Settings:
         if self.llm_provider in ("gemini", "vertex") or self.llm_api_key.startswith("AQ."):
             if model.startswith("google/"):
                 model = model[len("google/"):]
-            if not model or " " in model:
-                return "gemini-2.5-flash"
+            if not model or " " in model or model == "gemini-2.5-flash":
+                return "gemini-3.5-flash-lite"
             return model
         return model or "google/gemini-2.5-flash"
 
