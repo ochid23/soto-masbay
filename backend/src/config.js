@@ -24,11 +24,15 @@ export function loadConfig(overrides = {}) {
 
   const midtransServerKey = (env.MIDTRANS_SERVER_KEY || '').trim()
 
+  const defaultSqlite = env.VERCEL
+    ? '/tmp/masbay.sqlite'
+    : path.join(BACKEND_ROOT, 'data', 'masbay.sqlite')
+
   return {
     port: Number(env.PORT || 3000),
     nodeEnv: env.NODE_ENV || 'development',
     databaseUrl: (env.DATABASE_URL || '').trim(),
-    sqlitePath: env.SQLITE_PATH || path.join(BACKEND_ROOT, 'data', 'masbay.sqlite'),
+    sqlitePath: env.SQLITE_PATH || defaultSqlite,
     corsOrigins,
     jwtSecret: env.JWT_SECRET || 'dev-secret-soto-masbay-ubah-di-produksi',
     jwtExpiresIn: env.JWT_EXPIRES_IN || '12h',
