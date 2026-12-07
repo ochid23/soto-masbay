@@ -44,10 +44,10 @@ class Settings:
 
     @property
     def llm_base_url(self) -> str:
-        if self.llm_provider == "vertex" or self.llm_api_key.startswith("AQ."):
+        if self.llm_provider == "vertex":
             return "https://aiplatform.googleapis.com/v1"
-        if self.llm_provider == "gemini":
-            return "https://generativelanguage.googleapis.com/v1beta/openai"
+        if self.llm_provider == "gemini" or self.llm_api_key.startswith("AQ."):
+            return "https://generativelanguage.googleapis.com/v1beta"
         return "https://openrouter.ai/api/v1"
 
     @property

@@ -111,15 +111,22 @@ class LLMClient:
         self._transport = transport
 
     @property
-    def _is_vertex(self) -> bool:
-        return "aiplatform.googleapis.com" in self.base_url or self.api_key.startswith("AQ.")
+    def _is_google_native(self) -> bool:
+        return (
+            "aiplatform.googleapis.com" in self.base_url
+            or "generativelanguage.googleapis.com" in self.base_url
+            or self.api_key.startswith("AQ.")
+        )
 
     def chat(self, messages: list[dict], tools: list[dict] | None = None) -> dict:
         if not self.api_key:
             raise LLMUnavailable("Asisten bisnis sedang tidak tersedia (LLM_API_KEY belum diisi).")
 
-        if self._is_vertex:
-            url = f"{self.base_url}/publishers/google/models/{self.model}:generateContent"
+        if self._is_google_native:
+            if "aiplatform.googleapis.com" in self.base_url:
+                url = f"{self.base_url}/publishers/google/models/{self.model}:generateContent"
+            else:
+                url = f"{self.base_url}/models/{self.model}:generateContent"
             headers = {"x-goog-api-key": self.api_key, "Content-Type": "application/json"}
             payload = _to_vertex_payload(messages, tools)
         else:
@@ -161,7 +168,7 @@ class LLMClient:
 
         try:
             data = r.json()
-            if self._is_vertex:
+            if self._is_google_native:
                 return _from_vertex_response(data)
             return data["choices"][0]["message"]
         except (KeyError, IndexError, ValueError, TypeError) as exc:
