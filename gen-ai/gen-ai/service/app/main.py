@@ -103,6 +103,20 @@ def create_app(settings: Settings | None = None, assistant: BusinessAssistant | 
         """Endpoint ringan untuk health check platform hosting (tanpa query database atau panggilan LLM)."""
         return {"status": "ok", "model_loaded": svc.ready, "model": svc.name if svc.ready else None}
 
+    @app.get("/health/db", tags=["Kesehatan"], summary="Cek koneksi database penjualan (tanpa kredensial)")
+    def health_db():
+        import re
+        from sqlalchemy import text as _sql_text
+
+        scheme = (bot.repo.database_url.split("://", 1)[0] if "://" in bot.repo.database_url else "unknown")
+        try:
+            with bot.repo.engine.connect() as con:
+                cnt = con.execute(_sql_text("SELECT COUNT(*) FROM orders")).scalar()
+            return {"ok": True, "driver": scheme, "orders_count": int(cnt or 0)}
+        except Exception as exc:  # noqa: BLE001
+            detail = re.sub(r"://[^@\s]+@", "://***:***@", str(exc))
+            return {"ok": False, "driver": scheme, "error_type": type(exc).__name__, "detail": detail[:240]}
+
     def _check_text(t: str) -> str | None:
         if not t.strip():
             return "Teks ulasan tidak boleh kosong."
