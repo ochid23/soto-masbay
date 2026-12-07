@@ -12,10 +12,13 @@ Agregasi dilakukan di pure Python agar ringan di serverless (Vercel) dan tidak b
 """
 from __future__ import annotations
 
+import logging
 from collections import Counter, defaultdict
 from datetime import date, datetime
 
 from sqlalchemy import create_engine, text
+
+logger = logging.getLogger(__name__)
 
 T_ORDERS, T_ITEMS = "orders", "order_items"
 C_ORDERS = ["order_id", "order_datetime", "payment_method", "payment_status", "order_status"]
@@ -70,7 +73,15 @@ def normalize_database_url(url: str) -> str:
 class SalesRepository:
     def __init__(self, database_url: str):
         self.database_url = normalize_database_url(database_url)
-        self.engine = create_engine(self.database_url, pool_pre_ping=True)
+        connect_args: dict = {}
+        if (
+            self.database_url.startswith("postgresql")
+            and "sslmode=" not in self.database_url
+            and "localhost" not in self.database_url
+            and "127.0.0.1" not in self.database_url
+        ):
+            connect_args["sslmode"] = "require"
+        self.engine = create_engine(self.database_url, pool_pre_ping=True, connect_args=connect_args)
 
     # -- pemuatan data ----------------------------------------------------
     def _load(self) -> tuple[list[dict], list[dict]]:
@@ -79,6 +90,7 @@ class SalesRepository:
                 ord_rows = con.execute(text(f"SELECT {', '.join(C_ORDERS)} FROM {T_ORDERS}")).mappings().all()
                 it_rows = con.execute(text(f"SELECT {', '.join(C_ITEMS)} FROM {T_ITEMS}")).mappings().all()
         except Exception as exc:  # noqa: BLE001 - semua galat koneksi/SQL dibungkus satu jenis
+            logger.error("SalesRepository._load gagal (%s): %s", type(exc).__name__, exc)
             raise DatabaseError("Database penjualan tidak dapat diakses saat ini.") from exc
 
         orders: list[dict] = []
