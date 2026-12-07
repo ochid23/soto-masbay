@@ -29,7 +29,10 @@ class BusinessAssistant:
             if not calls:
                 answer = (msg.get("content") or "").strip() or OFF_TOPIC_HINT
                 return {"answer": answer, "tools_used": used, "off_topic": not used}
-            messages.append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls})
+            assistant_msg = {"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls}
+            if msg.get("_google_parts"):
+                assistant_msg["_google_parts"] = msg["_google_parts"]
+            messages.append(assistant_msg)
             for call in calls:
                 fn = call["function"]
                 used.append(fn["name"])

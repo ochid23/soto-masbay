@@ -31,6 +31,14 @@ def _to_vertex_payload(messages: list[dict], tools: list[dict] | None) -> dict:
         elif role == "user":
             contents.append({"role": "user", "parts": [{"text": str(m.get("content") or "")}]})
         elif role == "assistant":
+            # Gemini 3.x: kirim balik bagian asli (termasuk thoughtSignature) apa adanya
+            raw_parts = m.get("_google_parts")
+            if raw_parts:
+                for tc in m.get("tool_calls") or []:
+                    if tc.get("id"):
+                        call_id_to_name[tc["id"]] = (tc.get("function") or {}).get("name", "")
+                contents.append({"role": "model", "parts": raw_parts})
+                continue
             parts: list[dict] = []
             if m.get("content"):
                 parts.append({"text": str(m["content"])})
@@ -56,10 +64,11 @@ def _to_vertex_payload(messages: list[dict], tools: list[dict] | None) -> dict:
                 res_obj = {"result": str(raw_res)}
             if not isinstance(res_obj, dict):
                 res_obj = {"result": res_obj}
-            contents.append({
-                "role": "user",
-                "parts": [{"functionResponse": {"name": fn_name, "response": res_obj}}],
-            })
+            fn_part = {"functionResponse": {"name": fn_name, "response": res_obj}}
+            if contents and contents[-1]["role"] == "user" and "functionResponse" in contents[-1]["parts"][0]:
+                contents[-1]["parts"].append(fn_part)
+            else:
+                contents.append({"role": "user", "parts": [fn_part]})
 
     payload: dict = {
         "contents": contents,
@@ -86,7 +95,7 @@ def _from_vertex_response(data: dict) -> dict:
     texts: list[str] = []
     tool_calls: list[dict] = []
     for i, part in enumerate(parts):
-        if "text" in part:
+        if "text" in part and not part.get("thought"):
             texts.append(part["text"])
         if "functionCall" in part:
             fc = part["functionCall"]
@@ -101,6 +110,8 @@ def _from_vertex_response(data: dict) -> dict:
     msg: dict = {"content": "\n".join(texts).strip()}
     if tool_calls:
         msg["tool_calls"] = tool_calls
+        # Simpan bagian asli agar thoughtSignature dapat dikirim ulang (wajib di Gemini 3.x)
+        msg["_google_parts"] = parts
     return msg
 
 
