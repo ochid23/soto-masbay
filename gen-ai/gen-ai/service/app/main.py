@@ -89,6 +89,10 @@ def create_app(settings: Settings | None = None, assistant: BusinessAssistant | 
     async def on_http(_: Request, exc: HTTPException):
         return error(exc.status_code, "UNAUTHORIZED" if exc.status_code == 401 else "HTTP_ERROR", str(exc.detail))
 
+    @app.get("/", tags=["Sistem"], summary="Info singkat layanan Gen AI")
+    def root():
+        return {"service": "Soto MasBay - Layanan AI", "status": "ok", "health": "/health", "docs": "/docs"}
+
     @app.get(
         "/health",
         tags=["Kesehatan"],
