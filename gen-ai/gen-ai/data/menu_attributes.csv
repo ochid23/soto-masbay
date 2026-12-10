@@ -1,0 +1,15 @@
+id,code,name,category,variant,price,is_spicy,main_ingredient,suitable_for,owner_confirmed
+1,M01,Soto Ayam Nasi,Makanan,Nasi,10000,tidak_pedas,ayam,sarapan;makan siang;hemat;tidak pedas,false
+2,M02,Soto Sapi Nasi,Makanan,Nasi,11000,tidak_pedas,sapi,sarapan;makan siang;tidak pedas,false
+3,M03,Soto Ceker Nasi,Makanan,Nasi,10000,tidak_pedas,ceker ayam,sarapan;makan siang;hemat;tidak pedas,false
+4,M04,Soto Ayam Pisah,Makanan,Pisah,12000,tidak_pedas,ayam,porsi kenyang;nasi pisah;tidak pedas,false
+5,M05,Soto Sapi Pisah,Makanan,Pisah,13000,tidak_pedas,sapi,porsi kenyang;nasi pisah;tidak pedas,false
+6,M06,Soto Ceker Pisah,Makanan,Pisah,12000,tidak_pedas,ceker ayam,porsi kenyang;nasi pisah;tidak pedas,false
+7,M07,+ Ceker,Tambahan,-,1000,tidak_pedas,ceker ayam,lauk tambahan;hemat,false
+8,M08,+ Sayap,Tambahan,-,4000,tidak_pedas,sayap ayam,lauk tambahan,false
+9,M09,+ Kepala,Tambahan,-,5000,tidak_pedas,kepala ayam,lauk tambahan,false
+10,M10,Teh Manis,Minuman,-,3000,tidak_pedas,teh,minuman pendamping;hemat,false
+11,M11,Jeruk Manis,Minuman,-,4000,tidak_pedas,jeruk,minuman segar,false
+12,M12,Nutrisari,Minuman,-,3000,tidak_pedas,jeruk sachet,minuman segar;hemat,false
+13,M13,Kopi,Minuman,-,4000,tidak_pedas,kopi,minuman hangat;teman sarapan,false
+14,M14,Air Es,Minuman,-,1000,tidak_pedas,air mineral,minuman hemat;tidak manis,false

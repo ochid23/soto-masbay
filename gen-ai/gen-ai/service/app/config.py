@@ -21,7 +21,16 @@ def _normalize_db_url(url: str) -> str:
 @dataclass
 class Settings:
     model_path: Path = field(default_factory=lambda: Path(_env("MODEL_PATH") or ROOT / "ml/artifacts/sentiment_model.joblib"))
+    wait_time_weights_path: Path = field(
+        default_factory=lambda: Path(_env("WAIT_TIME_WEIGHTS_PATH") or ROOT / "ml/artifacts/wait_time_weights.json")
+    )
     reviews_csv: Path = field(default_factory=lambda: Path(_env("REVIEWS_CSV") or ROOT / "data/masbay_reviews_labeled.csv"))
+    sentiment_dashboard_csv: Path = field(
+        default_factory=lambda: Path(_env("SENTIMENT_DASHBOARD_CSV") or ROOT / "data/sentiment_dashboard_output.csv")
+    )
+    menu_attributes_csv: Path = field(
+        default_factory=lambda: Path(_env("MENU_ATTRIBUTES_CSV") or ROOT / "data/menu_attributes.csv")
+    )
     max_text_chars: int = int(_env("MAX_TEXT_CHARS", "1000"))
     max_batch: int = int(_env("MAX_BATCH", "200"))
 

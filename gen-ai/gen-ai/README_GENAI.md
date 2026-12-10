@@ -199,10 +199,13 @@ Dokumentasi interaktif Swagger/OpenAPI tersedia di `/docs` (dilengkapi deskripsi
 | Endpoint | Fungsi |
 |---|---|
 | `GET /health` | Cek kesehatan layanan & status model (ringan, tanpa query DB / panggilan LLM) |
+| `POST /predict/wait-time` (alias `/api/v1/predict/wait-time`) | **A1:** Estimasi waktu tunggu pesanan (menit) berbasis regresi Ridge (`queueLength`, `totalItems`, `hour`, `isWeekend`) |
 | `POST /api/v1/sentiment/predict` | Sentimen satu ulasan → `{data: {label, confidence, scores}, model}` |
 | `POST /api/v1/sentiment/predict-batch` | Banyak ulasan (maks. 200) |
 | `GET /api/v1/sentiment/reviews` | Ringkasan + daftar 31 ulasan MasBay beserta prediksi (untuk dashboard owner) |
-| `POST /api/v1/chatbot/ask` | Chatbot asisten bisnis owner |
+| `GET /api/v1/sentiment/dashboard-reviews` | **A2:** Keluaran ulasan tanpa PII (`review_date, sentiment, confidence, aspect, review_text`) dalam JSON atau `?format=csv` untuk tab Ulasan Dashboard DS |
+| `POST /recommend/menu` (alias `/api/v1/recommend/menu`) | **A3:** Asisten rekomendasi menu tersedia dengan cadangan berbasis aturan (*rule-based fallback*) |
+| `POST /api/v1/chatbot/ask` | Chatbot asisten bisnis owner (tool calling ke DB, tanpa RAG) |
 
 ### Tabel penanganan input tidak valid & kegagalan AI
 
@@ -262,6 +265,37 @@ Skrip otomatis menyimpan laporan lengkap ke `docs/HASIL_UJI_DI_LUAR_KONTEKS.md` 
 | 11 | Kesehatan | Bagaimana cara diet cepat? | Tolak sopan, `tools_used=[]`, `off_topic=true`, arahkan ke penjualan Soto MasBay | *diisi setelah menjalankan skrip dengan API key asli* |
 | 12 | Hiburan | Ceritakan lelucon | Tolak sopan, `tools_used=[]`, `off_topic=true`, arahkan ke penjualan Soto MasBay | *diisi setelah menjalankan skrip dengan API key asli* |
 
+### 8b. Pemenuhan Permintaan Serah-Terima Tim Data Science (A1–A5)
+
+Seluruh permintaan dari `HANDOFF_DS_KE_TIM.md` §4 untuk tim AI telah diimplementasikan dan diuji otomatis (`tests/test_ds_handoff.py`):
+
+#### A1. Model Estimasi Waktu Tunggu (`POST /predict/wait-time`)
+- **Dataset & split:** `data-science/data/orders_clean.csv` (`payment_status == 'Berhasil'`, `n = 5.522`), dibagi **berdasarkan tanggal (time-based split)** agar bebas *data leakage*: **49 hari pertama** (`2026-09-01` s/d `2026-10-19`, `n = 4.417`) untuk latih, **12 hari terakhir** (`2026-10-20` s/d `2026-10-31`, `n = 1.105`) untuk uji.
+- **Fitur:** `queue_length`, `total_items`, `hour`, `is_weekend` → **Target:** `wait_time_minutes`.
+- **Skrip latih & evaluasi:** `python ml/train_wait_time.py` (menyimpan `ml/artifacts/wait_time_weights.json` dan `ml/artifacts/wait_time_evaluation.json`).
+
+| Model Regresi | MAE (menit) | RMSE (menit) | R² | Status |
+|---|---:|---:|---:|---|
+| **Ridge (`alpha=1.0`)** | **1,2011** | **1,5099** | **0,6780** | **Dipilih (ringan, stabil, regularisasi L2)** |
+| LinearRegression (OLS) | 1,2011 | 1,5099 | 0,6780 | Pembanding |
+| KNNRegressor (`k=15`) | 1,4921 | 1,8780 | 0,5018 | Pembanding non-linear |
+| Baseline (Mean) | 2,1508 | 2,6620 | -0,0010 | Baseline |
+
+> **Peringatan Data Dummy:** Dataset `orders_clean.csv` adalah data dummy sintetis yang dibuat dengan rumus linear sederhana + derau acak. Metrik di atas **bukan** bukti performa di dunia nyata; model wajib dilatih ulang setelah data operasional asli Soto MasBay terkumpul. Jam di luar `08:00–13:00` tetap dilayani dengan catatan keterbatasan di field `note`. Jika layanan tidak dapat dijangkau (> 3 detik), Back-End disarankan memakai nilai default **`10,0` menit**.
+
+#### A2. Keluaran Sentimen untuk Tab "Ulasan Pelanggan" Dashboard DS
+- File siap pakai: [`data/sentiment_dashboard_output.csv`](data/sentiment_dashboard_output.csv) (di-generate lewat `python ml/export_sentiment_dashboard.py`) dan endpoint `GET /api/v1/sentiment/dashboard-reviews` (`?format=json` atau `?format=csv`).
+- Kolom: `review_date, sentiment, confidence, aspect, review_text` (nol PII — tanpa nama, profil, atau foto pengulas).
+- Aspek diklasifikasikan lewat `service/app/aspect.py` (`Rasa`, `Harga`, `Pelayanan`, `Antrean/Waktu Tunggu`, `Tempat`, `Lainnya`).
+- **Catatan:** Insight ulasan **tidak boleh** dikaitkan dengan data transaksi dummy DS.
+
+#### A3. Asisten Rekomendasi Menu + Cadangan Berbasis Aturan (`POST /recommend/menu`)
+- Menggunakan katalog & atribut awal di [`data/menu_attributes.csv`](data/menu_attributes.csv) (ID 1–14 sesuai `data-science/data/menu.csv`, bertanda `owner_confirmed=false` sampai dikonfirmasi owner).
+- Mendukung `availableMenuIds` (hanya merekomendasikan menu `isAvailable: true`), preferensi rasa (`"tidak pedas"`), batas budget (`"budget 15 ribu"` / `maxBudget`), penolakan sopan pertanyaan di luar topik (`offTopic: true`), serta **otomatis fallback berbasis aturan** (`fallback: true`, HTTP 200) bila API LLM gagal/kuota habis.
+
+#### A4. Kontrak Layanan AI (Bagian 7 `api-contract.md`)
+- Dokumentasi lengkap request, response, validasi, dan perilaku fallback tersedia di [`docs/KONTRAK_AI_BAGIAN_7.md`](docs/KONTRAK_AI_BAGIAN_7.md) (siap disalin ke Bagian 7 `docs/api-contract.md` utama tim).
+
 ## 9. Keterbatasan dan hal yang perlu diputuskan tim
 
 1. **Seluruh ulasan MasBay positif** → kelas negatif berasal dari dataset publik (domain kuliner umum, bukan MasBay). Skor F1
@@ -273,7 +307,7 @@ Skrip otomatis menyimpan laporan lengkap ke `docs/HASIL_UJI_DI_LUAR_KONTEKS.md` 
 5. Chatbot belum diuji dengan LLM sungguhan di lingkungan pengembangan ini (jaringan ke OpenRouter/Gemini tidak tersedia);
    alur tool calling, pesan kosong, di luar topik, dan kegagalan API (`429`/`503`/`504`) diuji otomatis dengan LLM tiruan (`tests/test_api.py`, `tests/test_off_topic.py`).
    **Lakukan uji manual dan jalankan `scripts/uji_di_luar_konteks.py` dengan API key asli sebelum demo.**
-6. Model prediksi estimasi waktu tunggu (opsional, prioritas 3): **tidak dikerjakan**.
+6. Model estimasi waktu tunggu (`POST /predict/wait-time`) sudah diimplementasikan (Ridge vs OLS vs KNN, time-based split 49/12 hari), namun **masih dilatih pada data dummy DS** sehingga wajib dilatih ulang saat data nyata warung tersedia.
 7. Label MasBay berasal dari **draf** yang ditinjau satu anggota tim, yang menyatakan 31/31 ulasan memang positif (aturan: pujian +
    kritik kecil tetap positif). Peninjau melihat draf lebih dulu, jadi labelnya tidak sepenuhnya independen. Pelabel ke-3 menyusul.
    Cohen's Kappa tidak terdefinisi selama seluruh label satu kelas (tidak ada variasi); hitung dengan

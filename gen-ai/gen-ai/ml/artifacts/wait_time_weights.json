@@ -1,0 +1,31 @@
+{
+  "model_version": "v1",
+  "model_name": "Ridge",
+  "best_evaluated_model": "Ridge (alpha=1.0)",
+  "features": [
+    "queue_length",
+    "total_items",
+    "hour",
+    "is_weekend"
+  ],
+  "coef": [
+    0.791554,
+    0.381573,
+    -0.006149,
+    -0.054985
+  ],
+  "intercept": 3.202071,
+  "default_minutes": 10.0,
+  "min_minutes": 1.0,
+  "max_minutes": 60.0,
+  "trained_hour_range": [
+    8,
+    12
+  ],
+  "trained_on_dummy": true,
+  "metrics": {
+    "mae": 1.2011,
+    "rmse": 1.5099,
+    "r2": 0.678
+  }
+}

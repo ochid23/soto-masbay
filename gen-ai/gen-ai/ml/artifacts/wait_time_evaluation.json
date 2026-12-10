@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-10T05:05:15.780831+00:00",
+  "dataset": "orders_clean.csv",
+  "trained_on_dummy": true,
+  "warning": "Dataset orders_clean.csv adalah data dummy sintetis (3 + 0.8*antrean + 0.4*item + derau acak). Model wajib dilatih ulang ketika data operasional nyata Soto MasBay sudah terkumpul.",
+  "split_method": "time_based_by_date",
+  "train_days": 49,
+  "test_days": 12,
+  "train_date_range": [
+    "2026-09-01",
+    "2026-10-19"
+  ],
+  "test_date_range": [
+    "2026-10-20",
+    "2026-10-31"
+  ],
+  "n_train": 4417,
+  "n_test": 1105,
+  "features": [
+    "queue_length",
+    "total_items",
+    "hour",
+    "is_weekend"
+  ],
+  "target": "wait_time_minutes",
+  "best_model": "Ridge (alpha=1.0)",
+  "models": {
+    "Ridge (alpha=1.0)": {
+      "mae": 1.2011,
+      "rmse": 1.5099,
+      "r2": 0.678
+    },
+    "LinearRegression (OLS)": {
+      "mae": 1.2011,
+      "rmse": 1.5099,
+      "r2": 0.678
+    },
+    "KNNRegressor (k=15)": {
+      "mae": 1.4921,
+      "rmse": 1.878,
+      "r2": 0.5018
+    },
+    "Baseline (Mean)": {
+      "mae": 2.1508,
+      "rmse": 2.662,
+      "r2": -0.001
+    }
+  }
+}

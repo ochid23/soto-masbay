@@ -5,17 +5,20 @@ Dokumentasi interaktif: /docs
 """
 from __future__ import annotations
 
+import csv
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 
+from .aspect import detect_aspect
 from .chatbot.agent import BusinessAssistant
 from .chatbot.llm import LLMClient, LLMQuotaExceeded, LLMTimeout, LLMUnavailable
 from .chatbot.repository import SalesRepository
 from .config import Settings, get_settings
+from .recommender import MenuRecommender
 from .schemas import (
     ChatRequest,
     ChatResponse,
@@ -25,8 +28,13 @@ from .schemas import (
     PredictBatchResponse,
     PredictRequest,
     PredictResponse,
+    RecommendMenuRequest,
+    RecommendMenuResponse,
+    WaitTimeRequest,
+    WaitTimeResponse,
 )
 from .sentiment import ModelUnavailable, SentimentService, summarize_reviews
+from .wait_time import WaitTimeService, WaitTimeUnavailable
 
 API_DESCRIPTION = """
 Layanan AI untuk aplikasi **Soto MasBay (Tim A26-CS210)** khusus halaman **owner/admin**:
@@ -52,9 +60,14 @@ def error(status: int, code: str, message: str) -> JSONResponse:
 
 
 def create_app(settings: Settings | None = None, assistant: BusinessAssistant | None = None,
-               sentiment: SentimentService | None = None) -> FastAPI:
+               sentiment: SentimentService | None = None,
+               wait_time: WaitTimeService | None = None,
+               recommender: MenuRecommender | None = None) -> FastAPI:
     st = settings or get_settings()
     svc = sentiment or SentimentService(st.model_path)
+    wt_svc = wait_time or WaitTimeService(st.wait_time_weights_path)
+    llm_client = LLMClient(st.llm_base_url, st.llm_api_key, st.llm_model_name, st.llm_timeout)
+    rec_svc = recommender or MenuRecommender(st.menu_attributes_csv, llm_client)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -63,17 +76,22 @@ def create_app(settings: Settings | None = None, assistant: BusinessAssistant | 
                 svc.load()
         except ModelUnavailable:
             pass  # /health melaporkan status; endpoint sentimen mengembalikan 503
+        try:
+            if not wt_svc.ready:
+                wt_svc.load()
+        except WaitTimeUnavailable:
+            pass
         yield
 
     app = FastAPI(
         title="Soto MasBay — Layanan AI",
         description=API_DESCRIPTION.strip(),
-        version="1.1.0",
+        version="1.2.0",
         lifespan=lifespan,
     )
     app.add_middleware(CORSMiddleware, allow_origins=st.cors_origins, allow_methods=["GET", "POST"], allow_headers=["*"])
     bot = assistant or BusinessAssistant(
-        LLMClient(st.llm_base_url, st.llm_api_key, st.llm_model_name, st.llm_timeout),
+        llm_client,
         SalesRepository(st.database_url), st.chatbot_max_tool_rounds, st.reference_date)
 
     def require_key(x_api_key: str | None = Header(default=None, description="Kunci internal layanan AI (opsional di lokal).")) -> None:
@@ -219,6 +237,130 @@ def create_app(settings: Settings | None = None, assistant: BusinessAssistant | 
             return error(429, "LLM_QUOTA_EXCEEDED", str(exc))
         except LLMUnavailable as exc:
             return error(503, "LLM_UNAVAILABLE", str(exc))
+
+    # -- A1: Model Estimasi Waktu Tunggu (Handoff DS) ----------------------
+    @app.post(
+        "/predict/wait-time",
+        tags=["Estimasi Waktu Tunggu"],
+        summary="Estimasi waktu tunggu pesanan (menit)",
+        response_model=WaitTimeResponse,
+        responses={
+            400: {"model": ErrorResponse, "description": "Input tidak valid (kosong/negatif/bukan angka)"},
+            401: {"model": ErrorResponse, "description": "API key tidak valid"},
+            503: {"model": ErrorResponse, "description": "Model estimasi waktu tunggu belum tersedia"},
+        },
+        dependencies=[Depends(require_key)],
+    )
+    @app.post(
+        "/api/v1/predict/wait-time",
+        tags=["Estimasi Waktu Tunggu"],
+        summary="Estimasi waktu tunggu pesanan (alias /api/v1)",
+        response_model=WaitTimeResponse,
+        responses={
+            400: {"model": ErrorResponse, "description": "Input tidak valid"},
+            401: {"model": ErrorResponse, "description": "API key tidak valid"},
+            503: {"model": ErrorResponse, "description": "Model estimasi waktu tunggu belum tersedia"},
+        },
+        dependencies=[Depends(require_key)],
+    )
+    def predict_wait_time(req: WaitTimeRequest):
+        """Memprediksi estimasi waktu tunggu (menit) dari queueLength, totalItems, hour, isWeekend."""
+        try:
+            return wt_svc.predict(req.queueLength, req.totalItems, req.hour, req.isWeekend)
+        except WaitTimeUnavailable as exc:
+            return error(503, "MODEL_UNAVAILABLE", str(exc))
+
+    # -- A2: Keluaran Sentimen untuk Tab 'Ulasan Pelanggan' Dashboard DS ---
+    @app.get(
+        "/api/v1/sentiment/dashboard-reviews",
+        tags=["Sentimen Ulasan"],
+        summary="Keluaran ulasan berlabel sentimen & aspek untuk Dashboard DS (JSON / CSV)",
+        responses={
+            401: {"model": ErrorResponse, "description": "API key tidak valid"},
+            503: {"model": ErrorResponse, "description": "Dataset atau model tidak tersedia"},
+        },
+        dependencies=[Depends(require_key)],
+    )
+    def sentiment_dashboard_reviews(
+        format: str = Query(default="json", pattern="^(json|csv)$", description="Format keluaran: json atau csv"),
+    ):
+        """Mengembalikan ulasan tanpa PII dengan kolom: review_date, sentiment, confidence, aspect, review_text."""
+        if st.sentiment_dashboard_csv.exists():
+            if format == "csv":
+                return PlainTextResponse(
+                    st.sentiment_dashboard_csv.read_text(encoding="utf-8"),
+                    media_type="text/csv; charset=utf-8",
+                )
+            with st.sentiment_dashboard_csv.open("r", encoding="utf-8", newline="") as f:
+                rows = [
+                    {
+                        "review_date": r["review_date"],
+                        "sentiment": r["sentiment"],
+                        "confidence": float(r["confidence"]),
+                        "aspect": r["aspect"],
+                        "review_text": r["review_text"],
+                    }
+                    for r in csv.DictReader(f)
+                ]
+            return {"data": rows, "total": len(rows), "model": svc.name if svc.ready else "LinearSVC"}
+
+        # Fallback: hitung langsung dari reviews_csv + model sentimen
+        try:
+            summary = summarize_reviews(st.reviews_csv, svc)
+        except ModelUnavailable as exc:
+            return error(503, "MODEL_UNAVAILABLE", str(exc))
+        except FileNotFoundError:
+            return error(503, "DATA_UNAVAILABLE", "Dataset ulasan tidak ditemukan.")
+
+        rows = [
+            {
+                "review_date": item.get("tanggal", ""),
+                "sentiment": item.get("label", "positif"),
+                "confidence": float(item.get("confidence", 0.0)),
+                "aspect": detect_aspect(item.get("ulasan", "")),
+                "review_text": item.get("ulasan", ""),
+            }
+            for item in summary.get("items", [])
+        ]
+        if format == "csv":
+            lines = ["review_date,sentiment,confidence,aspect,review_text"]
+            for r in rows:
+                safe_text = '"' + str(r["review_text"]).replace('"', '""') + '"'
+                lines.append(f"{r['review_date']},{r['sentiment']},{r['confidence']},{r['aspect']},{safe_text}")
+            return PlainTextResponse("\n".join(lines) + "\n", media_type="text/csv; charset=utf-8")
+        return {"data": rows, "total": len(rows), "model": svc.name}
+
+    # -- A3: Asisten Rekomendasi Menu + Cadangan Berbasis Aturan -----------
+    @app.post(
+        "/recommend/menu",
+        tags=["Rekomendasi Menu"],
+        summary="Rekomendasi menu Soto MasBay (dengan cadangan berbasis aturan)",
+        response_model=RecommendMenuResponse,
+        responses={
+            400: {"model": ErrorResponse, "description": "Pesan kosong atau terlalu panjang"},
+            401: {"model": ErrorResponse, "description": "API key tidak valid"},
+        },
+        dependencies=[Depends(require_key)],
+    )
+    @app.post(
+        "/api/v1/recommend/menu",
+        tags=["Rekomendasi Menu"],
+        summary="Rekomendasi menu Soto MasBay (alias /api/v1)",
+        response_model=RecommendMenuResponse,
+        responses={
+            400: {"model": ErrorResponse, "description": "Pesan kosong atau terlalu panjang"},
+            401: {"model": ErrorResponse, "description": "API key tidak valid"},
+        },
+        dependencies=[Depends(require_key)],
+    )
+    def recommend_menu(req: RecommendMenuRequest):
+        """Merekomendasikan kombinasi menu tersedia sesuai budget/preferensi, dengan fallback otomatis berbasis aturan."""
+        msg = req.message.strip()
+        if not msg:
+            return error(400, "VALIDATION_ERROR", "Pesan preferensi menu tidak boleh kosong.")
+        if len(msg) > st.chatbot_max_message_chars:
+            return error(400, "VALIDATION_ERROR", f"Pesan terlalu panjang (maksimal {st.chatbot_max_message_chars} karakter).")
+        return rec_svc.recommend(msg, req.availableMenuIds, req.maxBudget)
 
     return app
 
